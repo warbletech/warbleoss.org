@@ -1,11 +1,13 @@
 # Path to CNCF
 
-Warble OSS plans to propose the open agent-ops flock to the
-[Cloud Native Computing Foundation](https://www.cncf.io) (CNCF) as a **Sandbox**
-project. This page tracks what is done and what is still missing. It is a plan,
-not a claim: the project is **not** a CNCF project until the CNCF Technical
-Oversight Committee (TOC) votes to accept it and a Contribution Agreement is
-signed.
+On 4 December 2026 Warble OSS submitted CNCF **Sandbox** applications
+for [Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561)
+and for the [FRAKMA community edition](https://github.com/cncf/sandbox/issues/562)
+(`warbletech/warble-oss`). This page tracks what is done and what is still
+missing. Filing the applications does **not** complete a donation:
+the projects are **not** CNCF projects until the CNCF Technical
+Oversight Committee (TOC) votes to accept them and a Contribution Agreement is
+signed. Issue #562 is currently postponed pending a scope decision.
 
 Warble Cloud is a **Linux Foundation member** and an
 **[Agentic AI Foundation (AAIF)](https://aaif.io) Silver member**
@@ -52,11 +54,11 @@ Status is based on what exists in the repositories today.
 | Website                                             | ✅ Done              | [warbleoss.org](https://warbleoss.org)                                                                                                          |
 | Live demo                                           | ✅ Done              | [mcp.warbleoss.org](https://mcp.warbleoss.org) (read-only)                                                                                      |
 | Helm install                                        | ✅ Done              | `charts/starling-ex-ce`                                                                                                                         |
-| Tagged releases                                     | 🟡 In progress       | ShrikeOps v0.1.0; none yet for Heron Ops or Starling Lite                                                                                       |
-| Automated tests                                     | 🟡 In progress       | Starling Lite has tests; Heron Ops and ShrikeOps have none yet                                                                                  |
+| Tagged releases                                     | 🟡 In progress       | ShrikeOps and Heron Ops v0.1.0; none yet for Starling Lite                                                                                      |
+| Automated tests                                     | 🟡 In progress       | ShrikeOps has tests and CI on master; Heron Ops tests/CI are in an open PR, not yet on master                                                   |
 | Public community channel                            | ✅ Done              | [Discord](https://discord.gg/kAfR57mVDX), weekly Office Hours                                                                                   |
 | Trademark / project name ready to donate            | ⬜ Not yet           | Needs naming decision and legal review                                                                                                          |
-| Contribution Agreement signatory                    | ⬜ Not yet           | ChirpStack LLP (Warble Cloud), signs only after TOC acceptance                                                                                  |
+| Contribution Agreement signatory                    | ⬜ Not yet           | Warblecloud, LLC; signs only after TOC acceptance                                                                                               |
 | TAG presentation / General Technical Review (Day 0) | ⬜ Not yet           |                                                                                                                                                 |
 | OpenSSF Best Practices badge                        | ⬜ Not yet           | Not required for Sandbox; **required** for Incubation                                                                                           |
 | CLOMonitor score                                    | ⬜ Not yet           | CLOMonitor tracks CNCF projects after acceptance                                                                                                |
@@ -66,14 +68,18 @@ Status is based on what exists in the repositories today.
 
 ### 1. Sandbox
 
-1. Close the open items above: maintainers file format, tests, releases,
-   project name.
-2. Open a [Sandbox application](https://github.com/cncf/sandbox/issues/new?template=application.yml)
-   on `cncf/sandbox` (a filled draft is kept by the maintainers).
-3. The TOC reviews applications in batches (roughly every two months) and
-   may approve, ask for more information or postpone.
-4. If approved: sign the Contribution Agreement, transfer trademarks and
-   accounts, and complete CNCF onboarding.
+1. **Applications submitted 4 Dec 2026** (this step is done):
+   - [cncf/sandbox #561 — Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561)
+   - [cncf/sandbox #562 — FRAKMA community edition](https://github.com/cncf/sandbox/issues/562)
+     (`warbletech/warble-oss`; currently postponed pending a scope decision)
+2. **Pending:** TOC review and vote (applications are reviewed in batches,
+   roughly every two months). The TOC may approve, ask for more information,
+   or postpone. #562 is already postponed pending a scope decision.
+3. **Pending, only if approved:** sign the Contribution Agreement, transfer
+   trademarks and accounts, and complete CNCF onboarding.
+
+These projects are **not** CNCF projects. Nothing has been donated or accepted.
+Filing the applications does not complete the donation path.
 
 ### 2. Incubation
 

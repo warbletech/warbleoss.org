@@ -14,7 +14,7 @@ is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 
 | Section                 | Purpose                                                                |
 | ----------------------- | ---------------------------------------------------------------------- |
-| Hero + foundation pills | CNCF Sandbox draft · Frakma-X LF wing                                  |
+| Hero + foundation pills | CNCF Sandbox applications submitted · Frakma-X LF wing                 |
 | Flock cards             | ShrikeOps, Heron Ops, Starling-EX Community                            |
 | Easy start              | Good-first repos for contributors                                      |
 | Try MCP / Install       | Live demo + Helm / local MCP                                           |
