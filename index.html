@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Warble OSS — Kubernetes agent ops, open source</title>
-  <meta name="description" content="Warble OSS: warble-flock (ShrikeOps, Heron Ops, Starling-EX Community). Scan, observe, remediate Kubernetes with MCP agents. CNCF Sandbox applications submitted 4 Dec 2026; not CNCF projects. Frakma-X is our Linux Foundation wing." />
+  <meta name="description" content="Warble OSS: warble-flock (Thornward, Fenward, Starling-EX Community). Scan, observe, remediate Kubernetes with MCP agents. CNCF Sandbox applications submitted 4 Dec 2026; not CNCF projects. Frakma-X is our Linux Foundation wing." />
   <link rel="canonical" href="https://warbleoss.org/" />
   <meta property="og:title" content="Warble OSS" />
-  <meta property="og:description" content="Open flock of Kubernetes agent ops — warble-flock (ShrikeOps, Heron Ops, Starling-EX Community). Planned CNCF path · Frakma-X LF wing." />
+  <meta property="og:description" content="Open flock of Kubernetes agent ops — warble-flock (Thornward, Fenward, Starling-EX Community). Planned CNCF path · Frakma-X LF wing." />
   <meta property="og:url" content="https://warbleoss.org/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="assets/heron-ops-logo.jpg" />
+  <link rel="icon" href="assets/fenward-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -308,8 +308,8 @@
   <section class="hero">
     <h1>Open-source Kubernetes agent ops</h1>
     <p class="lead">
-      Scan with <strong>ShrikeOps</strong>. Observe with <strong>Heron Ops</strong>.
-      The open flock is <strong>warble-flock</strong> (formerly Warble Army): ShrikeOps, Heron Ops, and Starling-EX Community.
+      Scan with <strong>Thornward</strong>. Observe with <strong>Fenward</strong>.
+      The open flock is <strong>warble-flock</strong> (formerly Warble Army): Thornward, Fenward, and Starling-EX Community.
       Birds of a feather — self-hosted, no lock-in. Adapt and extend the flock under Apache-2.0.
     </p>
     <div class="pills" aria-label="Foundation status">
@@ -329,23 +329,24 @@
   <section class="birds" id="flock">
     <article class="card">
       <span class="tag tag-shrike">Scanner</span>
-      <img src="assets/shrike-ops-logo.jpg" alt="ShrikeOps logo" width="72" height="72" />
-      <h2>ShrikeOps</h2>
-      <p>Hunts misconfigurations, CVEs, and deprecated APIs. Impales findings on a scored report before they hit production.</p>
-      <p class="link-row"><a href="https://github.com/warbletech/shrikeops">github.com/warbletech/shrikeops</a></p>
+      <img src="assets/thornward-icon.svg" alt="Thornward logo" width="72" height="72" />
+      <h2>Thornward</h2>
+      <p>Hunts misconfigurations, CVEs, and deprecated APIs. Pins findings to a scored report before they hit production.</p>
+      <p class="note">Formerly ShrikeOps.</p>
+      <p class="link-row"><a href="https://github.com/warbletech/thornward">github.com/warbletech/thornward</a></p>
     </article>
     <article class="card">
       <span class="tag tag-heron">MCP</span>
-      <img src="assets/heron-ops-logo.jpg" alt="Heron Ops logo" width="72" height="72" />
-      <h2>Heron Ops</h2>
-      <p>Kubernetes MCP server for live pods, logs, events, and metrics. Formerly SteadyHelm. Calm observation, precise tools for any agent IDE.</p>
-      <p class="link-row"><a href="https://github.com/warbletech/heron-ops">github.com/warbletech/heron-ops</a></p>
+      <img src="assets/fenward-icon.svg" alt="Fenward logo" width="72" height="72" />
+      <h2>Fenward</h2>
+      <p>Kubernetes MCP server for live pods, logs, events, and metrics. Formerly Heron Ops (and SteadyHelm before that). Calm observation, precise tools for any agent IDE.</p>
+      <p class="link-row"><a href="https://github.com/warbletech/fenward">github.com/warbletech/fenward</a></p>
     </article>
     <article class="card">
       <span class="tag tag-starling">CE</span>
-      <img src="assets/heron-ops-logo.jpg" alt="Starling-EX Community" width="72" height="72" style="opacity:0.9" />
+      <img src="assets/fenward-icon.svg" alt="Starling-EX Community" width="72" height="72" style="opacity:0.9" />
       <h2>Starling-EX Community</h2>
-      <p>Self-host package: Starling Lite facade + Heron Ops + ShrikeOps, one Helm chart. The umbrella package was not included in the 4 Dec 2026 Sandbox applications.</p>
+      <p>Self-host package: Starling Lite facade + Fenward + Thornward, one Helm chart. The umbrella package was not included in the 4 Dec 2026 Sandbox applications.</p>
       <p class="link-row"><a href="https://github.com/warbletech/warble-army/tree/main/charts/starling-ex-ce">charts/starling-ex-ce</a></p>
     </article>
   </section>
@@ -359,25 +360,25 @@
     <div class="grid-2">
       <article class="card">
         <span class="tag tag-easy">Good first</span>
-        <h3>shrikeops-demo</h3>
+        <h3>thornward-demo</h3>
         <p>Golden and bad Kubernetes manifests, Helm fixtures, CI scan demos. Perfect first PR: fix a fixture, improve a report sample, add a bad-case YAML.</p>
-        <p class="link-row"><a href="https://github.com/warbletech/shrikeops-demo">Open shrikeops-demo</a></p>
+        <p class="link-row"><a href="https://github.com/warbletech/thornward-demo">Open thornward-demo</a></p>
       </article>
       <article class="card">
         <span class="tag tag-easy">Good first</span>
-        <h3>ShrikeOps · Heron Ops</h3>
+        <h3>Thornward · Fenward</h3>
         <p>Small Go CLIs/MCP servers. Docs, flags, readonly tests, and scan rules land quickly. Label: <code>good-first-issue</code> on each repo.</p>
         <p class="link-row">
-          <a href="https://github.com/warbletech/shrikeops">shrikeops</a>
+          <a href="https://github.com/warbletech/thornward">thornward</a>
           ·
-          <a href="https://github.com/warbletech/heron-ops">heron-ops</a>
+          <a href="https://github.com/warbletech/fenward">fenward</a>
         </p>
       </article>
       <article class="card">
         <span class="tag tag-easy">Docs / site</span>
         <img src="assets/logo-warbleoss.png" alt="WarbleOSS logo" width="72" height="72" />
         <h3>warbleoss.org</h3>
-        <p>Landing copy and install docs for warble-flock (ShrikeOps, Heron Ops, Starling-EX Community). No cluster required.</p>
+        <p>Landing copy and install docs for warble-flock (Thornward, Fenward, Starling-EX Community). No cluster required.</p>
         <p class="link-row">
           <a href="https://github.com/warbletech/warbleoss.org">github.com/warbletech/warbleoss.org</a>
         </p>
@@ -497,7 +498,7 @@ curl -sS http://127.0.0.1:8822/health</pre>
     <p class="note">
       We do <strong>not</strong> claim “CNCF project,” “donated,” or “LF project.” The TOC has not voted, and no Contribution Agreement has been signed.
       CNCF Sandbox applications submitted 4 Dec 2026:
-      <a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a>
+      <a href="https://github.com/cncf/sandbox/issues/564">#564 Fenward and Thornward</a> (refiled after the rename; first filed as <a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a>)
       and
       <a href="https://github.com/cncf/sandbox/issues/562">#562 FRAKMA community edition</a>
       (currently postponed pending a scope decision).
@@ -508,7 +509,7 @@ curl -sS http://127.0.0.1:8822/health</pre>
     <h2>Path to CNCF</h2>
     <p class="lede">
       On 4 Dec 2026 we submitted CNCF <strong>Sandbox</strong> applications for
-      <a href="https://github.com/cncf/sandbox/issues/561">Heron Ops and ShrikeOps (#561)</a>
+      <a href="https://github.com/cncf/sandbox/issues/564">Fenward and Thornward (#564)</a> (first filed as <a href="https://github.com/cncf/sandbox/issues/561">#561</a> under the old names Heron Ops and ShrikeOps)
       and for the
       <a href="https://github.com/cncf/sandbox/issues/562">FRAKMA community edition (#562)</a>,
       filed on <a href="https://github.com/warbletech/warble-oss">warbletech/warble-oss</a>.
@@ -531,8 +532,8 @@ curl -sS http://127.0.0.1:8822/health</pre>
         <tr><td>Public repos · Apache-2.0</td><td class="status status-done">Done</td><td>All in-scope repos public since Oct 2026</td></tr>
         <tr><td>Code of Conduct · Contributing · Security policy</td><td class="status status-done">Done</td><td><a href="https://github.com/warbletech/warble-army/tree/main/docs/cncf">docs/cncf/</a></td></tr>
         <tr><td>Governance · Maintainers · Adopters</td><td class="status status-wip">In progress</td><td>Seed files exist; need multi-org maintainers and real adopters</td></tr>
-        <tr><td>Roadmap · releases · tests</td><td class="status status-wip">In progress</td><td>ShrikeOps and Heron Ops v0.1.0 tagged; Heron Ops tests/CI still in an open PR</td></tr>
-        <tr><td>CNCF Sandbox applications</td><td class="status status-done">Submitted 4 Dec 2026</td><td><a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a> · <a href="https://github.com/cncf/sandbox/issues/562">#562 FRAKMA</a> (postponed pending a scope decision). TOC review and Contribution Agreement pending. Not donated.</td></tr>
+        <tr><td>Roadmap · releases · tests</td><td class="status status-wip">In progress</td><td>Thornward and Fenward v0.1.0 tagged under the old names; Fenward tests and CI merged</td></tr>
+        <tr><td>CNCF Sandbox applications</td><td class="status status-done">Submitted 4 Dec 2026</td><td><a href="https://github.com/cncf/sandbox/issues/564">#564 Fenward and Thornward</a> (refiled after the rename; first filed as <a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a>) · <a href="https://github.com/cncf/sandbox/issues/562">#562 FRAKMA</a> (postponed pending a scope decision). TOC review and Contribution Agreement pending. Not donated.</td></tr>
         <tr><td>Project name &amp; trademark ready to donate</td><td class="status status-todo">Not yet</td><td>Naming and legal review</td></tr>
         <tr><td>TAG presentation · OpenSSF Best Practices badge</td><td class="status status-todo">Not yet</td><td>Badge required for Incubation</td></tr>
       </tbody>
@@ -541,7 +542,7 @@ curl -sS http://127.0.0.1:8822/health</pre>
       <article class="card">
         <h3>Sandbox</h3>
         <p><strong>Applications submitted 4 Dec 2026</strong> (this step is done):
-          <a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a>
+          <a href="https://github.com/cncf/sandbox/issues/564">#564 Fenward and Thornward</a> (refiled after the rename; first filed as <a href="https://github.com/cncf/sandbox/issues/561">#561 Heron Ops and ShrikeOps</a>)
           and
           <a href="https://github.com/cncf/sandbox/issues/562">#562 FRAKMA community edition</a>
           (currently postponed pending a scope decision).
@@ -630,7 +631,7 @@ curl -sS http://127.0.0.1:8822/health</pre>
         <h3>Sandbox path</h3>
         <p>
           CNCF Sandbox applications submitted 4 Dec 2026:
-          <a href="https://github.com/cncf/sandbox/issues/561">#561</a>
+          <a href="https://github.com/cncf/sandbox/issues/564">#564</a> (Fenward and Thornward; refiled from <a href="https://github.com/cncf/sandbox/issues/561">#561</a> after the rename)
           and
           <a href="https://github.com/cncf/sandbox/issues/562">#562</a> (FRAKMA, postponed).
           TOC review and the Contribution Agreement are still pending.

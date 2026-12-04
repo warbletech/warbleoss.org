@@ -1,7 +1,8 @@
 # Path to CNCF
 
 On 4 December 2026 Warble OSS submitted CNCF **Sandbox** applications
-for [Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561)
+for [Fenward and Thornward](https://github.com/cncf/sandbox/issues/564)
+(refiled after the rename; first filed as [#561 Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561))
 and for the [FRAKMA community edition](https://github.com/cncf/sandbox/issues/562)
 (`warbletech/warble-oss`). This page tracks what is done and what is still
 missing. Filing the applications does **not** complete a donation:
@@ -23,9 +24,9 @@ _Last reviewed: 2026-12-04._
 | Component                                                                      | Repository                                                                | What it is                                                |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------- |
 | Umbrella, Starling Lite MCP facade, tool registry, Helm chart `starling-ex-ce` | [warbletech/warble-army](https://github.com/warbletech/warble-army)       | Primary repo                                              |
-| Heron Ops                                                                      | [warbletech/heron-ops](https://github.com/warbletech/heron-ops)           | Kubernetes MCP server (read-only by default, RBAC-scoped) |
-| ShrikeOps                                                                      | [warbletech/shrikeops](https://github.com/warbletech/shrikeops)           | Manifest / Helm scanner with a scored report              |
-| ShrikeOps demo                                                                 | [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) | Fixtures and CI demo                                      |
+| Fenward                                                                      | [warbletech/fenward](https://github.com/warbletech/fenward)           | Kubernetes MCP server (read-only by default, RBAC-scoped) |
+| Thornward                                                                      | [warbletech/thornward](https://github.com/warbletech/thornward)           | Manifest / Helm scanner with a scored report              |
+| Thornward demo                                                                 | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Fixtures and CI demo                                      |
 
 Not in scope: the closed-source `starling` CLI release channel, `warble-core`,
 `warble-bootstrap` (FRAKMA demo stack), Warble Cloud SaaS and Frakma-X.
@@ -41,21 +42,21 @@ Status is based on what exists in the repositories today.
 | Requirement                                         | Status               | Where                                                                                                                                           |
 | --------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Public source repositories                          | ✅ Done (2026-10-11) | [github.com/warbletech](https://github.com/warbletech)                                                                                          |
-| Apache-2.0 license on in-scope repos                | ✅ Done              | `LICENSE` in warble-army, heron-ops, shrikeops, shrikeops-demo                                                                                  |
-| Third-party dependency licenses on CNCF allowlist   | 🟡 In progress       | Go deps scanned (Apache-2.0, BSD-3-Clause, MIT, ISC); ShrikeOps frontend (npm) not yet scanned                                                  |
+| Apache-2.0 license on in-scope repos                | ✅ Done              | `LICENSE` in warble-army, fenward, thornward, thornward-demo                                                                                  |
+| Third-party dependency licenses on CNCF allowlist   | 🟡 In progress       | Go deps scanned (Apache-2.0, BSD-3-Clause, MIT, ISC); Thornward frontend (npm) not yet scanned                                                  |
 | Code of Conduct                                     | ✅ Done              | [docs/cncf/CODE_OF_CONDUCT.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/CODE_OF_CONDUCT.md)                                |
 | Contributing guide                                  | ✅ Done              | [docs/cncf/CONTRIBUTING.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/CONTRIBUTING.md)                                      |
 | Security policy                                     | ✅ Done              | [docs/cncf/SECURITY.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/SECURITY.md)                                              |
 | Governance                                          | 🟡 Seed              | [docs/cncf/PROJECT_GOVERNANCE.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/PROJECT_GOVERNANCE.md)                          |
-| Maintainers file (Name, GitHub ID, Company columns) | 🟡 In progress       | Columns present in [docs/cncf/MAINTAINERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/MAINTAINERS.md); `heron-ops` and `shrikeops` have no maintainers file yet (open PRs add them) |
+| Maintainers file (Name, GitHub ID, Company columns) | 🟡 In progress       | Columns present in [docs/cncf/MAINTAINERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/MAINTAINERS.md); `fenward` and `thornward` have MAINTAINERS.md files |
 | Maintainers from more than one organization         | ⬜ Not yet           | All current maintainers are from Warble                                                                                                         |
 | Adopters file                                       | 🟡 Seed              | [docs/cncf/ADOPTERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/ADOPTERS.md): steward only                                |
 | Public roadmap                                      | 🟡 In progress       | [docs/STARLING_EX_CE.md](https://github.com/warbletech/warble-army/blob/main/docs/STARLING_EX_CE.md); no dedicated `ROADMAP.md` yet             |
 | Website                                             | ✅ Done              | [warbleoss.org](https://warbleoss.org)                                                                                                          |
 | Live demo                                           | ✅ Done              | [mcp.warbleoss.org](https://mcp.warbleoss.org) (read-only)                                                                                      |
 | Helm install                                        | ✅ Done              | `charts/starling-ex-ce`                                                                                                                         |
-| Tagged releases                                     | 🟡 In progress       | ShrikeOps and Heron Ops v0.1.0; none yet for Starling Lite                                                                                      |
-| Automated tests                                     | 🟡 In progress       | ShrikeOps has tests and CI on master; Heron Ops tests/CI are in an open PR, not yet on master                                                   |
+| Tagged releases                                     | 🟡 In progress       | Thornward and Fenward v0.1.0 (tagged before the rename); none yet for Starling Lite                                                                                      |
+| Automated tests                                     | 🟡 In progress       | Thornward has tests and CI on master; Fenward tests and CI are on master                                                   |
 | Public community channel                            | ✅ Done              | [Discord](https://discord.gg/kAfR57mVDX), weekly Office Hours                                                                                   |
 | Trademark / project name ready to donate            | ⬜ Not yet           | Needs naming decision and legal review                                                                                                          |
 | Contribution Agreement signatory                    | ⬜ Not yet           | Warblecloud, LLC; signs only after TOC acceptance                                                                                               |
@@ -69,7 +70,7 @@ Status is based on what exists in the repositories today.
 ### 1. Sandbox
 
 1. **Applications submitted 4 Dec 2026** (this step is done):
-   - [cncf/sandbox #561 — Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561)
+   - [cncf/sandbox #564 — Fenward and Thornward](https://github.com/cncf/sandbox/issues/564) (supersedes [#561 — Heron Ops and ShrikeOps](https://github.com/cncf/sandbox/issues/561))
    - [cncf/sandbox #562 — FRAKMA community edition](https://github.com/cncf/sandbox/issues/562)
      (`warbletech/warble-oss`; currently postponed pending a scope decision)
 2. **Pending:** TOC review and vote (applications are reviewed in batches,

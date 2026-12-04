@@ -1,7 +1,7 @@
 # warbleoss.org
 
 Static site for **Warble OSS**, the open-source home of **warble-flock**
-(ShrikeOps, Heron Ops, Starling-EX Community). The public umbrella repository
+(Thornward, Fenward, Starling-EX Community). The public umbrella repository
 is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 
 - **Live site:** <https://warbleoss.org> (GKE)
@@ -15,7 +15,7 @@ is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 | Section                 | Purpose                                                                |
 | ----------------------- | ---------------------------------------------------------------------- |
 | Hero + foundation pills | CNCF Sandbox applications submitted · Frakma-X LF wing                 |
-| Flock cards             | ShrikeOps, Heron Ops, Starling-EX Community                            |
+| Flock cards             | Thornward, Fenward, Starling-EX Community                            |
 | Easy start              | Good-first repos for contributors                                      |
 | Try MCP / Install       | Live demo + Helm / local MCP                                           |
 | Foundations             | CNCF vs LF table (honest status language)                              |
@@ -45,17 +45,17 @@ Related flock repositories are tracked as git submodules under `repos/`:
 | Path                      | Repository                                             |
 | ------------------------- | ------------------------------------------------------ |
 | `repos/warble-army/`      | [warbletech/warble-army][warble-army] (flock umbrella) |
-| `repos/shrikeops/`        | [warbletech/shrikeops][shrikeops] (scanner)            |
-| `repos/heron-ops/`        | [warbletech/heron-ops][heron-ops] (Kubernetes MCP)     |
+| `repos/shrikeops/`        | [warbletech/thornward][shrikeops] (scanner, formerly ShrikeOps) |
+| `repos/heron-ops/`        | [warbletech/fenward][heron-ops] (Kubernetes MCP, formerly Heron Ops) |
 | `repos/community/`        | [warbletech/community][community] (RFCs, WGs)          |
-| `repos/shrikeops-demo/`   | [warbletech/shrikeops-demo][shrikeops-demo] (demos)    |
+| `repos/shrikeops-demo/`   | [warbletech/thornward-demo][shrikeops-demo] (demos)    |
 | `repos/warble-bootstrap/` | [warbletech/warble-bootstrap][warble-bootstrap]        |
 
 [warble-army]: https://github.com/warbletech/warble-army
-[shrikeops]: https://github.com/warbletech/shrikeops
-[heron-ops]: https://github.com/warbletech/heron-ops
+[shrikeops]: https://github.com/warbletech/thornward
+[heron-ops]: https://github.com/warbletech/fenward
 [community]: https://github.com/warbletech/community
-[shrikeops-demo]: https://github.com/warbletech/shrikeops-demo
+[shrikeops-demo]: https://github.com/warbletech/thornward-demo
 [warble-bootstrap]: https://github.com/warbletech/warble-bootstrap
 
 Clone with submodules (all repos are public):
