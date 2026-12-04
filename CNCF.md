@@ -8,12 +8,13 @@ Oversight Committee (TOC) votes to accept it and a Contribution Agreement is
 signed.
 
 Warble Cloud is a **Linux Foundation member** and an
-**[Agentic AI Foundation (AAIF)](https://aaif.io) Silver member**, and a
-**Core Tech Member of the AAIF working groups: Taxonomy & Landscape; Observability & Tracing (Agent State, Context, and Reasoning); Identity & Trust; Governance, Risk & Regulatory; and Agentic Commerce. AAIF Tech Speaker.**
+**[Agentic AI Foundation (AAIF)](https://aaif.io) Silver member**
+(Warble Cloud, `warblecloud-llc`, is listed as an active Silver member on
+[aaif.io/members](https://aaif.io/members), checked 2026-12-03).
 AAIF is the
 Linux Foundation home of the Model Context Protocol (MCP) that our tools speak.
 
-_Last reviewed: 2026-10-11._
+_Last reviewed: 2026-12-04._
 
 ## Candidate project
 
@@ -44,7 +45,7 @@ Status is based on what exists in the repositories today.
 | Contributing guide                                  | ✅ Done              | [docs/cncf/CONTRIBUTING.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/CONTRIBUTING.md)                                      |
 | Security policy                                     | ✅ Done              | [docs/cncf/SECURITY.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/SECURITY.md)                                              |
 | Governance                                          | 🟡 Seed              | [docs/cncf/PROJECT_GOVERNANCE.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/PROJECT_GOVERNANCE.md)                          |
-| Maintainers file (Name, GitHub ID, Company columns) | 🟡 In progress       | [docs/cncf/MAINTAINERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/MAINTAINERS.md): GitHub IDs and company column missing |
+| Maintainers file (Name, GitHub ID, Company columns) | 🟡 In progress       | Columns present in [docs/cncf/MAINTAINERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/MAINTAINERS.md); `heron-ops` and `shrikeops` have no maintainers file yet (open PRs add them) |
 | Maintainers from more than one organization         | ⬜ Not yet           | All current maintainers are from Warble                                                                                                         |
 | Adopters file                                       | 🟡 Seed              | [docs/cncf/ADOPTERS.md](https://github.com/warbletech/warble-army/blob/main/docs/cncf/ADOPTERS.md): steward only                                |
 | Public roadmap                                      | 🟡 In progress       | [docs/STARLING_EX_CE.md](https://github.com/warbletech/warble-army/blob/main/docs/STARLING_EX_CE.md); no dedicated `ROADMAP.md` yet             |

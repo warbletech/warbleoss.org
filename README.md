@@ -114,12 +114,28 @@ curl -s localhost:8080/healthz   # ok
 
 See [CNCF.md](CNCF.md) for the CNCF Sandbox readiness checklist and steps.
 Warble Cloud is a Linux Foundation member and an Agentic AI Foundation (AAIF)
-Silver member, and a Core Tech Member of the AAIF working groups: Taxonomy & Landscape; Observability & Tracing (Agent State, Context, and Reasoning); Identity & Trust; Governance, Risk & Regulatory; and Agentic Commerce. AAIF Tech Speaker.
+Silver member (listed on [aaif.io/members](https://aaif.io/members)).
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
-and [SECURITY.md](SECURITY.md).
+[GOVERNANCE.md](GOVERNANCE.md), [MAINTAINERS.md](MAINTAINERS.md),
+[ROADMAP.md](ROADMAP.md) and [SECURITY.md](SECURITY.md). Commits need a DCO
+sign-off (`git commit -s`).
+
+## Funding
+
+**No funding campaign is live yet.** There is no GitHub Sponsors page, Open
+Collective page or LFX Crowdfunding project for this project today, and nothing
+on this site should be read as an active fundraiser.
+
+The plan is to use [LFX Crowdfunding](https://crowdfunding.linuxfoundation.org/)
+(no platform fee; the Linux Foundation holds and disburses funds) once the
+project has a public maintainer group and a written spending policy. Funds
+would not be for commercial Warble products. Until then, the most useful help is
+code, reviews, docs, adopters and maintainers.
+[.github/FUNDING.yml](.github/FUNDING.yml) is a commented placeholder
+so the Sponsor button stays off until a real page exists.
 
 ## License
 
