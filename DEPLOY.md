@@ -59,5 +59,5 @@ probes and the GCE load-balancer health check, and runs as `nobody`.
       `kubectl -n warbleoss get managedcertificate warbleoss-cert` shows `Active`.
       Google has to reach the origin directly to issue the cert, which can take 15–60 min.
       After that you can turn on proxying with SSL mode Full (strict).
-- [ ] **Cloudflare DNS automation (optional).** `k8s/cloudflare-dns/` has a one-shot Job that upserts the A records to the ingress IP via the Cloudflare API. Apply it by hand; see its README. Use the warbleoss.org zone ID, not `cloudflare-zone-id-frakma`.
+- [ ] **Cloudflare DNS automation (optional).** Live DNS for `warbleoss.org` and `www` is `A 8.233.78.16` (`warble-demo-ip`, Ingress `warble-demo` on `warble-byok`). `k8s/cloudflare-dns/sync-dns.sh` (manual `dns-sync` workflow, plan by default) only creates missing A records and never changes or deletes existing ones; see its README. Use the warbleoss.org zone ID, not the frakma.io one.
 - [ ] **Decommission Railway** once the GKE site is live.

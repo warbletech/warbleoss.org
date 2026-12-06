@@ -95,6 +95,9 @@ The site runs on GKE (the warble-core cluster) as a small Caddy image ([`Dockerf
 
 Setup (secrets, WIF, static IP, DNS) is in [DEPLOY.md](DEPLOY.md).
 
+DNS: live `warbleoss.org` and `www` are `A 8.233.78.16` (`warble-demo-ip`, Ingress `warble-demo` on `warble-byok`).
+[`k8s/cloudflare-dns/`](k8s/cloudflare-dns/README.md) holds a manual, plan-by-default, create-only sync. It never overwrites existing records and does not run on push.
+
 Run the production image locally:
 
 ```bash
