@@ -1,0 +1,86 @@
+# REFERENCE ONLY, not applied by CI. See README.md in this directory.
+# The play.frakma.io page. Source of truth for the digest and rollout:
+# warble-gcp-v3.0 k8s/overlays/warble-byok/frontends/play-frakma.yaml and its
+# frontends/play-frakma/ROLLOUT.md. frakma-enterprise k8s/play-web rolls out the
+# play-web image into this same Deployment.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: play-frakma
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: play-frakma-web
+  namespace: play-frakma
+  labels:
+    app: play-frakma-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: play-frakma-web
+  template:
+    metadata:
+      labels:
+        app: play-frakma-web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: us-central1-docker.pkg.dev/green-device-505513-k4/warble/play-frakma-demo@sha256:753c56dc6f9d721c7b5420d670940b0944830110ccc2007022abc70b2cd2590c
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 101
+            runAsGroup: 101
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: play-frakma-web
+  namespace: play-frakma
+spec:
+  selector:
+    app: play-frakma-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

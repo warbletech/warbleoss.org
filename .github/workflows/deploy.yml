@@ -1,10 +1,12 @@
 name: deploy
 
-# CD for warbleoss.org -> GKE (same cluster/registry as warbletech/warble-core).
+# CD for warbleoss.org -> GKE warble-byok (project green-device-505513-k4), behind Ingress
+# warble-demo / global IP warble-demo-ip, with the Artifact Registry shared with warble-core.
 #  - pull_request: lint, link check, build the image and smoke it locally. No deploy.
 #  - push to main / manual run: the same checks, then build + push the image to Artifact
-#    Registry tagged with the commit SHA, kubectl apply k8s/, set the image, wait for the
-#    rollout, then smoke-test the public URL. See DEPLOY.md for one-time setup.
+#    Registry tagged with the commit SHA, kubectl apply the warbleoss manifests in k8s/ with
+#    that image, wait for the rollout, then smoke-test the public URL. k8s/reference/ is never
+#    applied. See DEPLOY.md for the setup.
 #
 # Needs (repo Settings -> Environments -> production, or repo-level):
 #   secret   GCP_WORKLOAD_IDENTITY_PROVIDER  same value as warble-core
@@ -23,7 +25,7 @@ permissions:
 env:
   PROJECT_ID: green-device-505513-k4
   REGION: us-central1
-  CLUSTER: warble-green-device
+  CLUSTER: warble-byok
   CLUSTER_ZONE: us-central1-a
   AR_REPO: us-central1-docker.pkg.dev/green-device-505513-k4/warble
   IMAGE_NAME: warbleoss-site
@@ -90,7 +92,7 @@ jobs:
         run: docker logs site 2>&1 | tail -n 50 || true
 
   deploy:
-    name: Deploy to GKE (production)
+    name: Deploy to GKE warble-byok (production)
     needs: check
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
@@ -142,18 +144,24 @@ jobs:
           project_id: ${{ env.PROJECT_ID }}
 
       # Namespaced objects only: the deploy SA cannot create clusterroles /
-      # clusterrolebindings (warble-core #235). The Namespace is applied first.
+      # clusterrolebindings (warble-core #235). Only the warbleoss site objects and the
+      # warble-demo Ingress are applied. The play.frakma.io workloads in k8s/reference/
+      # belong to warble-gcp-v3.0 and frakma-enterprise and are never applied here.
+      # The Secret warble-demo-origin-tls is not in git and is not touched.
       - name: Apply manifests and roll out
         run: |
           set -euo pipefail
+          img="${AR_REPO}/${IMAGE_NAME}:${GITHUB_SHA}"
+          # Put the commit image in the manifest so the apply never points the live
+          # Deployment at the :latest placeholder, even briefly.
+          sed "s|${AR_REPO}/${IMAGE_NAME}:latest|${img}|" k8s/deployment.yaml > /tmp/deployment.yaml
+          grep -q "image: ${img}$" /tmp/deployment.yaml
           kubectl apply -f k8s/namespace.yaml
-          kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml -f k8s/managed-cert.yaml -f k8s/ingress.yaml
-          kubectl set image deployment/warbleoss-site \
-            site=${AR_REPO}/${IMAGE_NAME}:${GITHUB_SHA} --namespace=${NAMESPACE}
+          kubectl apply -f /tmp/deployment.yaml -f k8s/service.yaml -f k8s/ingress.yaml
           kubectl rollout status deployment/warbleoss-site --namespace=${NAMESPACE} --timeout=5m
           kubectl get deployment/warbleoss-site --namespace=${NAMESPACE} \
             -o jsonpath='image={.spec.template.spec.containers[0].image} ready={.status.readyReplicas}{"\n"}'
-          kubectl get managedcertificate/warbleoss-cert ingress/warbleoss-ingress --namespace=${NAMESPACE} || true
+          kubectl get ingress/warble-demo --namespace=${NAMESPACE} || true
 
       - name: Smoke test production
         run: |
@@ -166,9 +174,9 @@ jobs:
             echo "waiting for ${GITHUB_SHA::7} (live: ${rev:-none}) [$i/30]"; sleep 10
           done
           if [ "$rev" != "${GITHUB_SHA}" ]; then
-            # Until DNS points at warbleoss-ip and the ManagedCertificate is Active, the
-            # public URL still serves the old host. Warn instead of failing the deploy.
-            echo "::warning::$url is not serving ${GITHUB_SHA::7} yet (got '${rev:-none}'). Check DNS -> warbleoss-ip and 'kubectl -n warbleoss describe managedcertificate warbleoss-cert'."
+            # The public URL goes through Cloudflare to Ingress warble-demo (warble-demo-ip).
+            # A stale cache or a slow load balancer should warn, not fail a finished rollout.
+            echo "::warning::$url is not serving ${GITHUB_SHA::7} yet (got '${rev:-none}'). Check Cloudflare cache and 'kubectl -n warbleoss describe ingress warble-demo'."
             exit 0
           fi
           code=$(curl -s -o /tmp/index.html -w '%{http_code}' --max-time 15 "$url/")
