@@ -1,0 +1,51 @@
+# Manual-only Cloudflare DNS sync for warbleoss.org. Never runs on push or pull_request.
+# Default is a read-only plan. Applying only creates missing records: it never updates
+# or deletes anything and reports conflicts instead (see k8s/cloudflare-dns/README.md).
+#
+# Needs secrets CF_API_TOKEN (Zone:DNS:Edit on warbleoss.org only) and CF_ZONE_ID
+# (the warbleoss.org zone, not frakma.io) in the repo Environment `cloudflare-dns`.
+name: dns-sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = read-only report; apply = create missing records only"
+        type: choice
+        options: [plan, apply]
+        default: plan
+      target_ip:
+        description: "IPv4 for the A records (warble-demo-ip)"
+        type: string
+        default: "8.233.78.16"
+      proxied:
+        description: "Orange-cloud newly created records"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-dns-warbleoss
+  cancel-in-progress: false
+
+jobs:
+  dns-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: cloudflare-dns
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Sync DNS (${{ inputs.mode }})
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          TARGET_IP: ${{ inputs.target_ip }}
+          PROXIED: ${{ inputs.proxied }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          flag=--plan
+          [ "$MODE" = apply ] && flag=--apply
+          k8s/cloudflare-dns/sync-dns.sh "$flag"
