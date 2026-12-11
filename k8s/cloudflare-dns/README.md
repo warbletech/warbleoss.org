@@ -1,41 +1,42 @@
-# Cloudflare DNS for warbleoss.org (not applied by CI)
+# Cloudflare DNS for warbleoss.org (manual, create-only)
 
-These manifests point `warbleoss.org` and `www.warbleoss.org` at the GKE ingress
-(`warbleoss-ingress`, static IP `warbleoss-ip`) through the Cloudflare API.
-They are **not** in the `deploy.yml` file list on purpose. Apply them by hand, once,
-after the one-time setup in `DEPLOY.md` (static IP reserved, ingress has an address).
+**Live setup.** `warbleoss.org` and `www.warbleoss.org` resolve to **8.233.78.16**, the
+global address `warble-demo-ip`, which fronts Ingress `warble-demo` (namespace
+`warbleoss`) on GKE `warble-byok`. Do not point them anywhere else without a plan.
+Records live in the **warbleoss.org** Cloudflare zone, not the frakma.io zone.
 
-Today warbleoss.org resolves to Cloudflare proxy addresses (Railway era) and returns 404.
+`sync-dns.sh` is a safety net for (re)creating missing records. It is **not** run by
+`deploy.yml` and not by any push: only by a manual `dns-sync` workflow dispatch, or by hand.
 
-## Zone ID: use the warbleoss.org zone
+## What it does
 
-The secret you were pointed at,
-`projects/625038861541/secrets/cloudflare-zone-id-frakma/versions/1`, is the
-**frakma.io** zone. Using it would write warbleoss.org records into the wrong zone
-(the Cloudflare API rejects a record name outside the zone). Use the warbleoss.org
-zone's ID instead. If it isn't in Secret Manager yet, create
-`cloudflare-zone-id-warbleoss` in project `625038861541` next to the frakma one.
-The Job checks that the zone's name is `warbleoss.org` before writing anything.
+| Existing records for a host | Result |
+|---|---|
+| none | creates `A host -> TARGET_IP` (only with `--apply`) |
+| an `A` equal to `TARGET_IP` | `ok`, nothing to do (idempotent) |
+| anything else (other IP, CNAME, AAAA) | `CONFLICT`: reported, never touched, exit code 2 |
 
-The API token needs `Zone:DNS:Edit` on the warbleoss.org zone only.
+- **Plan is the default.** Without `--apply` it only reads. It never updates and never deletes.
+- It checks that `CF_ZONE_ID` resolves to `warbleoss.org` before doing anything.
+- `TARGET_IP` is required (no default in the script), so it cannot silently repoint DNS.
+- New records are DNS only (grey cloud) unless `PROXIED=true`.
 
-## Steps (someone with GCP and cluster access)
+The old Job/RBAC/`create-secret.sh` (#7) were removed. They looked up `ingress/warbleoss-ingress`
+(another cluster), deleted CNAME/AAAA records and overwrote A records, which conflicts with
+the live DNS.
+
+## Run it
+
+GitHub: Actions -> `dns-sync` -> Run workflow. `mode` defaults to `plan`. It needs secrets
+`CF_API_TOKEN` (Zone:DNS:Edit on the warbleoss.org zone only) and `CF_ZONE_ID` in the
+Environment `cloudflare-dns`.
+
+By hand:
 
 ```sh
-# 1. Create the k8s Secret from Secret Manager (values never touch git).
-./create-secret.sh            # defaults: project 625038861541, cloudflare-zone-id-warbleoss, cloudflare-api-token-warbleoss
-
-# 2. RBAC + the Job. The Job reads the ingress IP and upserts the A records.
-kubectl apply -f rbac.yaml -f dns-sync-job.yaml
-
-# 3. Watch it.
-kubectl -n warbleoss logs job/cloudflare-dns-sync -f
+export CF_API_TOKEN=... CF_ZONE_ID=... TARGET_IP=8.233.78.16
+k8s/cloudflare-dns/sync-dns.sh            # plan
+k8s/cloudflare-dns/sync-dns.sh --apply    # create missing records only
 ```
 
-Records are created **DNS only (grey cloud)** (`PROXIED=false`), so Google can
-issue `warbleoss-cert`. When
-`kubectl -n warbleoss get managedcertificate warbleoss-cert` shows `Active`, re-run
-the Job with `PROXIED=true` and set SSL mode to Full (strict) in Cloudflare.
-
-Everything here is namespaced (Role/RoleBinding): the deploy service account
-can't create cluster-scoped RBAC (warble-core #235).
+Test locally against a mock API (no network, no token): `k8s/cloudflare-dns/test-sync-dns.sh`.

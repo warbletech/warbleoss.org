@@ -67,4 +67,5 @@ would be dropped by the next deploy, so add them to `ingress.yaml` first.
 - [ ] **Already in place on warble-byok (nothing to do):** namespace `warbleoss`, the static IP
       `warble-demo-ip`, the Secret `warble-demo-origin-tls`, and DNS for `warbleoss.org` and
       `www.warbleoss.org` at Cloudflare pointing to 8.233.78.16.
+- [ ] **Cloudflare DNS automation (optional).** Live DNS for `warbleoss.org` and `www` is `A 8.233.78.16` (`warble-demo-ip`, Ingress `warble-demo` on `warble-byok`). `k8s/cloudflare-dns/sync-dns.sh` (manual `dns-sync` workflow, plan by default) only creates missing A records and never changes or deletes existing ones; see its README. Use the warbleoss.org zone ID, not the frakma.io one.
 - [ ] **Decommission Railway** once the GKE site is confirmed live.

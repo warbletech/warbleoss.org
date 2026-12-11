@@ -43,6 +43,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
+              add: ["NET_BIND_SERVICE"]
           resources:
             requests:
               cpu: 10m   # matches live; warble-byok default pool is CPU-tight (#105)
