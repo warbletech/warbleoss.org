@@ -7,4 +7,6 @@
 !assets/
 !blog/
 !blog/*.html
+!guidelines/
+!guidelines/index.html
 blog/*.md

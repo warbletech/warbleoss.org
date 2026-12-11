@@ -28,12 +28,12 @@ _Last reviewed: 2026-12-04._
 | Thornward                                                                      | [warbletech/thornward](https://github.com/warbletech/thornward)           | Manifest / Helm scanner with a scored report              |
 | Thornward demo                                                                 | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Fixtures and CI demo                                      |
 
-Not in scope: the closed-source `starling` CLI release channel, `warble-core`,
-`warble-bootstrap` (FRAKMA demo stack), Warble Cloud SaaS and Frakma-X.
+Not in scope: closed-source release channels, commercial SaaS, and products
+outside the public Apache-2.0 repositories listed above. Frakma-X is a separate
+Linux Foundation wing and is not part of this Sandbox application.
 
-The working name is **Starling EX Community**. Because accepted projects donate
-their trademarks to CNCF and "Starling EX" is also a commercial product name,
-the final project name is still open.
+The final project name is still open. Accepted projects donate their trademarks
+to CNCF, and a commercial product name must not be the name that is donated.
 
 ## Readiness checklist
 

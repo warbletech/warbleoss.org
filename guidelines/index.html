@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contributor guidelines — Warble OSS</title>
+  <meta name="description" content="How to contribute to Warble OSS: picking up a good first issue, proposing an enhancement, DCO sign-off and the fork-and-PR flow. Apache-2.0." />
+  <link rel="canonical" href="https://warbleoss.org/guidelines/" />
+  <meta property="og:title" content="Warble OSS contributor guidelines" />
+  <meta property="og:description" content="Good first issues, enhancements, DCO sign-off and the fork-and-PR flow for the Warble OSS repositories." />
+  <meta property="og:url" content="https://warbleoss.org/guidelines/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/assets/fenward-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --heron: #1e3a5f;
+      --shrike: #9b1b30;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --ok: #047857;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--heron); }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .logo img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0;
+      align-items: center;
+    }
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--ink); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem;
+      box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+    }
+    .card img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      background: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .card p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+    .card .link-row { font-size: 0.9rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.45rem;
+      border-radius: 0.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .tag-heron { background: #eef2ff; color: var(--heron); }
+    .tag-sky { background: #f0f9ff; color: #0369a1; }
+    .tag-easy { background: #ecfdf5; color: var(--ok); }
+    .tag-platform { background: #fff7ed; color: var(--warn); }
+    section.block {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+    section.block h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    table.simple {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      overflow: hidden;
+    }
+    table.simple th,
+    table.simple td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.simple th {
+      background: #f1f5f9;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    table.simple tr:last-child td { border-bottom: none; }
+    .muted { color: var(--muted); }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding: 0.5rem 0 0.5rem 0.9rem;
+      margin: 1rem 0 0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer a { margin: 0 0.25rem; }
+    .block ul { padding-left: 1.2rem; }
+    .block li { margin: 0 0 0.55rem; }
+
+    /* guidelines page additions */
+    .page-head { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 1.5rem; }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 1rem; }
+    .page-head p.lead { font-size: 1.15rem; color: var(--muted); max-width: 42rem; margin: 0 0 1.25rem; }
+    .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+    .jump a { display: inline-block; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--heron); text-decoration: none; }
+    .jump a:hover { border-color: var(--accent); }
+    section.block { scroll-margin-top: 1rem; }
+    section.block > p.lede { color: var(--muted); max-width: 40rem; margin: 0 0 1.25rem; }
+    .block ol { padding-left: 1.2rem; }
+    .block ol li, .block ul li { margin: 0 0 0.55rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 0.85rem; }
+    .table-wrap table.simple { min-width: 640px; }
+    .card h3 { font-size: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    @media (max-width: 600px) { nav a { margin-left: 0; margin-right: 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><img src="/assets/logo-warbleoss.png" alt="" width="28" height="28" />Warble OSS</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#start">Easy start</a>
+      <a href="/guidelines/" aria-current="page" style="color:var(--ink)">Guidelines</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#community">Community</a>
+      <a href="https://github.com/warbletech/warble-army">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <h1>Contributor guidelines</h1>
+    <p class="lead">
+      How to land your first change in the Warble OSS repositories, and how to propose something bigger.
+      Short version: find or open an issue, fork, make one focused change, sign off your commits, open a pull request.
+    </p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#basics">The basics</a></li>
+      <li><a href="#good-first-issues">Good first issues</a></li>
+      <li><a href="#enhancements">Enhancements</a></li>
+      <li><a href="#repos">Repositories</a></li>
+      <li><a href="#help">Help</a></li>
+    </ul>
+  </section>
+
+  <section class="block" id="basics">
+    <h2>The basics</h2>
+    <p class="lede">Every repository below follows the same rules. Each repo's <code>CONTRIBUTING.md</code> has the details.</p>
+    <div class="grid-3">
+      <article class="card">
+        <span class="tag tag-heron">Licence</span>
+        <h3>Apache-2.0</h3>
+        <p>By contributing, you agree your contribution is licensed under the Apache License 2.0 (see each repository's <code>LICENSE</code>).</p>
+      </article>
+      <article class="card">
+        <span class="tag tag-sky">DCO</span>
+        <h3>Sign off every commit</h3>
+        <p>We use the <a href="https://developercertificate.org/">Developer Certificate of Origin 1.1</a>. Add a <code>Signed-off-by</code> line with <code>git commit -s</code>. Forgot? <code>git commit --amend -s</code>.</p>
+      </article>
+      <article class="card">
+        <span class="tag tag-easy">Flow</span>
+        <h3>Fork and pull request</h3>
+        <p>Fork the repo, branch from the default branch, keep the change focused, and use a <a href="https://www.conventionalcommits.org/">Conventional Commits</a> title such as <code>docs: fix typo</code>.</p>
+      </article>
+    </div>
+<pre><code>git clone https://github.com/&lt;you&gt;/&lt;repo&gt;.git
+git switch -c docs/my-change
+# edit, test, then:
+git commit -s -m "docs: describe the change"
+git push -u origin docs/my-change   # then open a pull request</code></pre>
+    <p class="note">Security problems are never filed as public issues. Follow <code>SECURITY.md</code> in the repository to report them privately.</p>
+  </section>
+
+  <section class="block" id="good-first-issues">
+    <h2>Good first issues</h2>
+    <p class="lede">Small, self-contained tasks written for first-time contributors, labeled <code>good first issue</code>.</p>
+    <div class="grid-2">
+      <article class="card">
+        <span class="tag tag-easy">Picking one up</span>
+        <h3>For contributors</h3>
+        <ol>
+          <li>Find an open issue with the <code>good first issue</code> label (links in the table below).</li>
+          <li>Comment to claim it. A maintainer will assign it to you. If there is no update for two weeks, we may offer it to someone else.</li>
+          <li>Fork, branch, make the change, and run the checks in the issue's "How to verify locally" section.</li>
+          <li>Open a pull request that links the issue (<code>Fixes #123</code>). Sign off every commit.</li>
+        </ol>
+        <p>Stuck? Ask in the issue thread. Questions are welcome.</p>
+      </article>
+      <article class="card">
+        <span class="tag tag-platform">Writing one</span>
+        <h3>For maintainers</h3>
+        <p>A good first issue:</p>
+        <ul>
+          <li>takes a newcomer a few hours at most, as a single focused pull request;</li>
+          <li>names the files to open first and, ideally, a similar change to copy from;</li>
+          <li>states "done" as a checklist;</li>
+          <li>gives the exact commands to verify locally;</li>
+          <li>needs no private infrastructure, credentials or unresolved design decisions.</li>
+        </ul>
+        <p>Use the <strong>Good first issue</strong> form so every issue has the same shape. Remove the label if a task needs more context than a newcomer should have to find.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="enhancements">
+    <h2>Proposing an enhancement</h2>
+    <p class="lede">Have an idea for a new capability or an improvement? Start with the problem, not the patch.</p>
+    <div class="grid-2">
+      <article class="card">
+        <span class="tag tag-sky">Steps</span>
+        <h3>How to propose</h3>
+        <ol>
+          <li>Search existing issues first.</li>
+          <li>Open an issue with the <strong>Enhancement</strong> form: the problem or use case first, then the behavior you propose and the alternatives you considered.</li>
+          <li>Keep each issue to one capability. Big ideas land best as a tracking issue with small follow-ups.</li>
+          <li>Wait for maintainer feedback on the design before writing a large pull request. Small fixes can go straight to a pull request.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="tag tag-heron">Triage</span>
+        <h3>What maintainers look at</h3>
+        <ul>
+          <li>Does it fit the repository's README and roadmap (where it has one)?</li>
+          <li>Is the problem real, and the behavior clear enough to test?</li>
+          <li>Is the size right? Large ideas may need a design discussion or RFC first.</li>
+          <li>Does it change what a tool can do to a live cluster? Write paths must keep the read-only default.</li>
+        </ul>
+        <p>Maintainers decide whether and when to accept an enhancement. Once the design is agreed it may be labeled <code>help wanted</code>, or <code>good first issue</code> if it is newcomer-sized.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="repos">
+    <h2>Repositories</h2>
+    <p class="lede">All six are public, Apache-2.0, and take pull requests. Jump straight to the open issues.</p>
+    <div class="table-wrap">
+    <table class="simple">
+      <thead>
+        <tr><th>Repository</th><th>What it is</th><th>Open issues</th><th>Guide</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/warbletech/warble-army"><strong>warble-army</strong></a></td>
+          <td>Umbrella: Kubernetes agents, MCP registry, Helm charts and docs.</td>
+          <td><a href="https://github.com/warbletech/warble-army/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/warble-army/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/warble-army/blob/HEAD/docs/cncf/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/warbletech/thornward"><strong>thornward</strong></a></td>
+          <td>Kubernetes manifest and Helm safety gate (formerly ShrikeOps).</td>
+          <td><a href="https://github.com/warbletech/thornward/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/thornward/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/thornward/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/warbletech/fenward"><strong>fenward</strong></a></td>
+          <td>Read-first Kubernetes MCP server for AI agents (formerly Heron Ops).</td>
+          <td><a href="https://github.com/warbletech/fenward/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/fenward/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/fenward/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/warbletech/thornward-demo"><strong>thornward-demo</strong></a></td>
+          <td>Good and bad manifests and charts to try Thornward.</td>
+          <td><a href="https://github.com/warbletech/thornward-demo/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/thornward-demo/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/thornward-demo/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/warbletech/warbleoss.org"><strong>warbleoss.org</strong></a></td>
+          <td>This website: landing copy, blog, install docs.</td>
+          <td><a href="https://github.com/warbletech/warbleoss.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/warbleoss.org/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/warbleoss.org/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/warbletech/community"><strong>community</strong></a></td>
+          <td>Office Hours, working groups, RFCs and showcase.</td>
+          <td><a href="https://github.com/warbletech/community/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issue</a><br /><a href="https://github.com/warbletech/community/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">enhancement</a></td>
+          <td><a href="https://github.com/warbletech/community/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Issue views are filtered by label. If a list is empty, nothing is open right now. You can still propose an enhancement.</p>
+  </section>
+
+  <section class="block" id="help">
+    <h2>Need help?</h2>
+    <ul>
+      <li>Ask in the issue thread you are working on.</li>
+      <li>Join the <a href="https://discord.gg/kAfR57mVDX">Discord</a>, or see Office Hours and working groups in the <a href="https://github.com/warbletech/community">community repo</a>.</li>
+      <li>Be kind. All participation follows each repository's <code>CODE_OF_CONDUCT.md</code>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    © Warblecloud, LLC · Open source under Apache-2.0 (per component)
+    · <a href="https://github.com/warbletech/warble-army">warble-army</a>
+    · Demo: <a href="https://mcp.warbleoss.org">mcp.warbleoss.org</a>
+    · <a href="https://warblecloud.com">warblecloud.com</a>
+  </footer>
+</body>
+</html>

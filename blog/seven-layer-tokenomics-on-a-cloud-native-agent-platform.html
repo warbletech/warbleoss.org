@@ -10,7 +10,7 @@
   <meta property="og:description" content="Mapping the Tokenomics Foundation's seven-layer stack onto Kubernetes, Gateway API, and an AI gateway." />
   <meta property="og:url" content="https://warbleoss.org/blog/seven-layer-tokenomics-on-a-cloud-native-agent-platform.html" />
   <meta property="og:type" content="article" />
-  <link rel="icon" href="/assets/heron-ops-logo.jpg" />
+  <link rel="icon" href="/assets/fenward-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
 </head>
 <body>
   <div class="banner">
-    <strong>Starling EX Community</strong> — planning <strong>CNCF</strong> donation (Sandbox path)
+    <strong>Thornward</strong> · <strong>Fenward</strong> — CNCF Sandbox applications submitted; not donated, not yet CNCF projects
     · <strong>Frakma-X</strong> — Linux Foundation wing for platform / LLMOps
   </div>
 
@@ -26,6 +26,7 @@
     <a class="logo" href="/">Warble OSS</a>
     <nav>
       <a href="/">Home</a>
+      <a href="/guidelines/">Guidelines</a>
       <a href="/blog/" aria-current="page">Blog</a>
       <a href="/#foundations">Foundations</a>
       <a href="/#cncf">CNCF path</a>
@@ -98,7 +99,7 @@
 <p><strong>L4</strong> is model choice and configuration. The classic waste, which the Foundation also names, is running a frontier-scale model for a trivial task. Right-sizing is how multiplicative work is pulled back toward linear. A catalogue that records quality, latency, region and price, and a router that can use it, belongs here. This is not the same as the gateway&rsquo;s kill switch, and it should not be implemented as a single &ldquo;default model&rdquo; flag.</p>
 <p><strong>L5</strong> is the layer I care about most as a product and platform decision. It is the governed entry point in front of every model: admission, proxying, routing, policy, and attribution. The Foundation&rsquo;s formulation is blunt, and I think it is correct: this is the only layer that can decide a request needs no model at all, and the only one that can stop a workload consuming without limit. A workload with no ceiling has no worst case.</p>
 <p>That is the job we are giving <a href="https://aaif.io/projects">agentgateway</a>, an <a href="https://aaif.io/">Agentic AI Foundation</a> project. It already sits on our platform as the internal front door for LLM, MCP and A2A traffic. The work ahead is to make it the place that stamps each request with user, app, agent, team and use case, enforces budgets, and emits the token metering that a credit ledger can bill. Routing is an optimisation. A cap is containment. We need both.</p>
-<p><strong>L6</strong> is everything that creates demand: a person in a product UI, a scheduled job, an agent calling a Kubernetes MCP server such as Heron Ops, or another agent speaking A2A. Those entry points do not have the same shape. A chat window, a batch job and a tool-calling agent can hit the same model and produce three different classes. The use case sets the quality, latency and autonomy the work requires, and the request carries the context that becomes tokens. If L6 is sloppy — a weekly job that stuffs an entire project into the prompt, or a tool that returns more than the agent can use — the layers below can only invoice the mess.</p>
+<p><strong>L6</strong> is everything that creates demand: a person in a product UI, a scheduled job, an agent calling a Kubernetes MCP server such as Fenward, or another agent speaking A2A. Those entry points do not have the same shape. A chat window, a batch job and a tool-calling agent can hit the same model and produce three different classes. The use case sets the quality, latency and autonomy the work requires, and the request carries the context that becomes tokens. If L6 is sloppy — a weekly job that stuffs an entire project into the prompt, or a tool that returns more than the agent can use — the layers below can only invoice the mess.</p>
 <h2>Keep the two models aligned</h2>
 <p>The Foundation&rsquo;s discipline is to keep the stack and the spectrum together: every unit of work running on the optimal class its value can justify, and every token in that class produced as efficiently as the layers beneath it allow. The stack says where to act; Big-T says whether the action is worth it.</p>
 <p>In practice that gives us a short review order when a path is too expensive. Look at L6 first: is the task asking for more context or more autonomy than the outcome needs? Then L5: is there a budget, a route, a chance to return without a model? Then L3 and L4: cache, tool shape, model size. Only then L2, and only rarely L1 or L0, unless we are actually in the business of placing accelerators and power contracts. Starting at the GPU is a common way to skip the layers that move the class.</p>
