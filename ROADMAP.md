@@ -12,7 +12,6 @@
   - [thornward](https://github.com/warbletech/thornward) (scored Kubernetes manifest scanner)
   - [warble-oss](https://github.com/warbletech/warble-oss/blob/main/ROADMAP.md) (`WarbleApp` operator & FRAKMA community edition)
 - **OSPO & contributor baseline:** Enforce DCO (`Signed-off-by:`), canonical `SECURITY.md` / `CODE_OF_CONDUCT.md`, and curated `good first issue` onboarding via [warbletech/community](https://github.com/warbletech/community).
-- **Policy & auditability:** Align MCP/ACP gateway decision-record schemas and OPA policy supply-chain checks in [warble-policy-engine](https://github.com/warbletech/warble-policy-engine).
 
 ## Next
 

@@ -24,7 +24,7 @@
 		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
-	@pages path / *.html /blog /blog/* /revision.txt
+	@pages path / *.html /blog /blog/* /guidelines /guidelines/* /revision.txt
 	header @pages Cache-Control "no-cache"
 	header /assets/* Cache-Control "public, max-age=604800"
 

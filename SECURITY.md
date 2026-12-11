@@ -19,6 +19,6 @@ updated on progress, and credit you unless you ask to stay anonymous.
 - The public demo MCP server at <https://mcp.warbleoss.org> (read-only,
   demo-grade). Report abuse to the same address.
 
-For product repositories (Thornward, Fenward, Starling EX Community), see the
+For product repositories (Thornward and Fenward), see the
 `SECURITY.md` in each repository or in
 [warble-army](https://github.com/warbletech/warble-army).

@@ -7,6 +7,7 @@ COPY Caddyfile /etc/caddy/Caddyfile
 COPY index.html 404.html revision.txt /srv/
 COPY assets/ /srv/assets/
 COPY blog/*.html /srv/blog/
+COPY guidelines/index.html /srv/guidelines/index.html
 
 # Fail the build on a bad Caddyfile. The upstream image sets
 # cap_net_bind_service on /usr/bin/caddy. This site listens on 8080, and
