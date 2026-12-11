@@ -1,16 +1,29 @@
-# GCE ingress with its own global static IP (warble-core uses warble-gke-ingress-ip
-# for its own ingress; that IP is not shared). Reserve once:
-#   gcloud compute addresses create warbleoss-ip --global --project green-device-505513-k4
+# The live GCE Ingress on GKE warble-byok (namespace warbleoss), global static IP
+# warble-demo-ip (8.233.78.16). It fronts three hosts: warbleoss.org, www.warbleoss.org
+# (this site) and play.frakma.io (Service play-frakma-proxy, see k8s/reference/).
+# Cloudflare proxies all three. TLS is the Cloudflare Origin CA cert in Secret
+# warble-demo-origin-tls. The Secret is NOT in git (synced by warble-gcp-v3.0
+# scripts/tls/), and this Ingress only references it.
+#
+# Do not add hosts for reflexion-play / phoenix-play.frakma.io here. warble-gcp-v3.0
+# k8s/overlays/warble-byok/frontends owns those rules, and applying this file drops
+# any rule that is not listed below.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: warbleoss-ingress
+  name: warble-demo
   namespace: warbleoss
   annotations:
-    kubernetes.io/ingress.class: "gce"
-    kubernetes.io/ingress.global-static-ip-name: "warbleoss-ip"
-    networking.gke.io/managed-certificates: "warbleoss-cert"
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.global-static-ip-name: warble-demo-ip
 spec:
+  defaultBackend:
+    service:
+      name: warbleoss-site
+      port:
+        number: 80
+  tls:
+    - secretName: warble-demo-origin-tls
   rules:
     - host: warbleoss.org
       http:
@@ -30,5 +43,15 @@ spec:
             backend:
               service:
                 name: warbleoss-site
+                port:
+                  number: 80
+    - host: play.frakma.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: play-frakma-proxy
                 port:
                   number: 80

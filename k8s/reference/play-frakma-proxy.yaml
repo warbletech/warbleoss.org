@@ -1,0 +1,93 @@
+# REFERENCE ONLY, not applied by CI. See README.md in this directory.
+# nginx forwarder in the Ingress namespace. GCE Ingress backends must live in the
+# Ingress namespace, and the play page lives in namespace play-frakma.
+# Source of truth: warble-gcp-v3.0 k8s/overlays/warble-byok (frontends/, ha/).
+# The live pod also runs an access-jwt sidecar and a play-subhosts.conf key. Both are
+# added by that overlay and are intentionally missing from this copy.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: play-frakma-proxy
+  namespace: warbleoss
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      location = /healthz { return 200 "ok\n"; }
+
+      location = /status/qdrant {
+        proxy_pass http://qdrant.warblecloud-ai.svc.cluster.local:6333/readyz;
+      }
+      location = /status/reflexion-engine {
+        proxy_pass http://reflexion-engine.warblecloud-ai.svc.cluster.local:8080/healthz;
+      }
+      location = /status/phoenix {
+        proxy_pass http://phoenix.phoenix.svc.cluster.local:6006/healthz;
+      }
+
+      location / {
+        proxy_pass http://play-frakma-web.play-frakma.svc.cluster.local;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: play-frakma-proxy
+  namespace: warbleoss
+  labels:
+    app: play-frakma-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: play-frakma-proxy
+  template:
+    metadata:
+      labels:
+        app: play-frakma-proxy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: conf
+          configMap:
+            name: play-frakma-proxy
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: play-frakma-proxy
+  namespace: warbleoss
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  selector:
+    app: play-frakma-proxy
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
