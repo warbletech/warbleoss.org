@@ -40,12 +40,14 @@ jobs:
       - name: Stage site files (exactly what the image serves)
         run: |
           set -euo pipefail
-          mkdir -p _site/blog
+          mkdir -p _site/blog _site/guidelines
           cp index.html 404.html revision.txt _site/
           cp -r assets _site/
           cp blog/*.html _site/blog/
+          cp guidelines/index.html _site/guidelines/
           test -s _site/index.html && test -s _site/404.html
           test -s _site/blog/index.html
+          test -s _site/guidelines/index.html
           grep -q "<title>${EXPECTED_TITLE}" _site/index.html
           find _site -type f | sort
 
@@ -79,6 +81,7 @@ jobs:
           curl -fsS http://127.0.0.1:9000/blog/ | grep -q "<title>Blog"
           curl -fsS http://127.0.0.1:9000/blog/big-t-notation-for-agent-workloads.html | grep -q "Big-T Notation"
           curl -fsS -o /dev/null http://127.0.0.1:9000/assets/blog.css
+          curl -fsS -L http://127.0.0.1:9000/guidelines | grep -q "<title>Contributor guidelines"
           code=$(curl -s -o /tmp/nf.html -w '%{http_code}' http://127.0.0.1:9000/no-such-page)
           if [ "$code" != 404 ] || ! grep -q 'Not found' /tmp/nf.html; then echo "::error::404 page broken ($code)"; exit 1; fi
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9000/README.md)

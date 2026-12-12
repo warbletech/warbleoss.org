@@ -15,8 +15,8 @@ is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 | Section                 | Purpose                                                                |
 | ----------------------- | ---------------------------------------------------------------------- |
 | Hero + foundation pills | CNCF Sandbox applications submitted · Frakma-X LF wing                 |
-| Flock cards             | Thornward, Fenward, Starling-EX Community                            |
-| Easy start              | Good-first repos for contributors                                      |
+| Flock cards             | Thornward, Fenward, Starling-EX Community                              |
+| Easy start              | Good-first repos (`good first issue`) and /guidelines/                 |
 | Try MCP / Install       | Live demo + Helm / local MCP                                           |
 | Foundations             | CNCF vs LF table (honest status language)                              |
 | Path to CNCF            | Readiness checklist + Sandbox → Graduation steps                       |
@@ -29,10 +29,11 @@ is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 ```text
 index.html        landing page
 404.html          not-found page
+guidelines/       contributor guidelines (only index.html is copied into the image)
 blog/             HTML posts plus Markdown sources (only *.html is copied into the image)
 assets/           logos and blog.css
 Caddyfile         static server config (site image)
-Dockerfile        site image: Caddy + index.html, 404.html, assets/, blog/*.html
+Dockerfile        site image: Caddy + index.html, 404.html, assets/, blog/*.html, guidelines/index.html
 k8s/              GKE manifests (namespace, deployment, service, cert, ingress)
 revision.txt      deployed commit (stamped by CD; "dev" in git)
 repos/            flock repositories as git submodules (not checked out in CI)
@@ -42,23 +43,21 @@ repos/            flock repositories as git submodules (not checked out in CI)
 
 Related flock repositories are tracked as git submodules under `repos/`:
 
-| Path                      | Repository                                             |
-| ------------------------- | ------------------------------------------------------ |
-| `repos/warble-army/`      | [warbletech/warble-army][warble-army] (flock umbrella) |
-| `repos/shrikeops/`        | [warbletech/thornward][shrikeops] (scanner, formerly ShrikeOps) |
-| `repos/heron-ops/`        | [warbletech/fenward][heron-ops] (Kubernetes MCP, formerly Heron Ops) |
-| `repos/community/`        | [warbletech/community][community] (RFCs, WGs)          |
-| `repos/shrikeops-demo/`   | [warbletech/thornward-demo][shrikeops-demo] (demos)    |
-| `repos/warble-bootstrap/` | [warbletech/warble-bootstrap][warble-bootstrap]        |
+| Path                    | Repository                                                                |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `repos/warble-army/`    | [warbletech/warble-army][warble-army] (flock umbrella)                    |
+| `repos/thornward/`      | [warbletech/thornward][thornward] (scanner, formerly ShrikeOps)           |
+| `repos/fenward/`        | [warbletech/fenward][fenward] (Kubernetes MCP, formerly Heron Ops)        |
+| `repos/community/`      | [warbletech/community][community] (RFCs, WGs)                             |
+| `repos/thornward-demo/` | [warbletech/thornward-demo][thornward-demo] (demos)                       |
 
 [warble-army]: https://github.com/warbletech/warble-army
-[shrikeops]: https://github.com/warbletech/thornward
-[heron-ops]: https://github.com/warbletech/fenward
+[thornward]: https://github.com/warbletech/thornward
+[fenward]: https://github.com/warbletech/fenward
 [community]: https://github.com/warbletech/community
-[shrikeops-demo]: https://github.com/warbletech/thornward-demo
-[warble-bootstrap]: https://github.com/warbletech/warble-bootstrap
+[thornward-demo]: https://github.com/warbletech/thornward-demo
 
-Clone with submodules (all repos are public):
+Clone with submodules. Every repository tracked here is public:
 
 ```bash
 git clone --recurse-submodules https://github.com/warbletech/warbleoss.org.git
@@ -81,9 +80,9 @@ python3 -m http.server 8080
 
 ## Deploy
 
-The site runs on GKE (the warble-core cluster) as a small Caddy image ([`Dockerfile`](Dockerfile),
+The site runs on GKE as a small Caddy image ([`Dockerfile`](Dockerfile),
 [`Caddyfile`](Caddyfile), [`k8s/`](k8s/)). Only `index.html`,
-`404.html`, `assets/` and `revision.txt` are copied into the image.
+`404.html`, `assets/`, `blog/*.html`, `guidelines/index.html` and `revision.txt` are copied into the image.
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
@@ -109,7 +108,7 @@ curl -s localhost:8080/healthz   # ok
 
 | Say                                                     | Don't say                                  |
 | ------------------------------------------------------- | ------------------------------------------ |
-| "Starling EX Community is planned for CNCF donation"    | "We are a CNCF project" (until accepted)   |
+| "CNCF Sandbox applications submitted; not donated yet"  | "We are a CNCF project" (until accepted)   |
 | "Frakma-X is our Linux Foundation wing"                 | "FRAKMA is an LF project" without Frakma-X |
 | "LFX Crowdfunding planned after public OSS + community" | Implying funds are live before listing     |
 
