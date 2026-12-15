@@ -1,5 +1,5 @@
-# warbleoss.org static site — served by Caddy on GKE (k8s/).
-# The GKE Ingress terminates TLS; Caddy only speaks plain HTTP on $PORT (8080, matches k8s/service.yaml targetPort).
+# warbleoss.org static site — served by Caddy on Railway.
+# Railway and Cloudflare terminate TLS; Caddy speaks plain HTTP on $PORT (default 8080).
 {
 	admin off
 	auto_https off
@@ -10,7 +10,7 @@
 	root * {$SITE_ROOT:/srv}
 	encode zstd gzip
 
-	# k8s readiness/liveness probes, GCE LB health check and CI smoke tests.
+	# Railway health check and CI smoke tests.
 	respond /healthz "ok" 200
 
 	# Optional: if www.warbleoss.org is attached to this service, send it to the apex.
@@ -24,7 +24,7 @@
 		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
-	@pages path / *.html /blog /blog/* /guidelines /guidelines/* /revision.txt
+	@pages path / *.html /blog /blog/* /guidelines /guidelines/* /revision.txt /sitemap.xml /robots.txt /.well-known/security.txt
 	header @pages Cache-Control "no-cache"
 	header /assets/* Cache-Control "public, max-age=604800"
 

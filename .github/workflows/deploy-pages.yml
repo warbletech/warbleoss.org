@@ -1,12 +1,11 @@
 name: Deploy Cloudflare Pages
 
-# Replaces GKE site deploy. Requires repo secrets:
+# Optional manual fallback. Production deploys to Railway via deploy-railway.yml.
+# Requires repo secrets:
 #   CLOUDFLARE_API_TOKEN (Pages write)
 #   CLOUDFLARE_ACCOUNT_ID
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -23,7 +22,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -32,7 +33,14 @@ jobs:
 
       - name: Build
         working-directory: .
-        run: mkdir -p _site/blog _site/guidelines; cp index.html 404.html revision.txt _site/; cp -r assets _site/; cp blog/*.html _site/blog/; cp guidelines/index.html _site/guidelines/
+        run: |
+          mkdir -p _site/blog _site/guidelines _site/.well-known
+          cp index.html 404.html revision.txt sitemap.xml robots.txt _site/
+          cp .well-known/security.txt _site/.well-known/
+          cp -r assets _site/
+          cp blog/*.html _site/blog/
+          cp guidelines/index.html _site/guidelines/
+
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
