@@ -1,0 +1,109 @@
+name: Deploy Railway
+
+# Builds, smoke-tests, and deploys warbleoss.org to Railway (project: warbleoss).
+# Requires repo secret:
+#   RAILWAY_TOKEN (Project token for Railway project "warbleoss")
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: railway-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build & container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stamp revision for smoke test
+        run: printf '%s\n' "${GITHUB_SHA}" > revision.txt
+
+      - name: Build container image
+        run: docker build -t warbleoss-site:smoke .
+
+      - name: Smoke test container
+        run: |
+          set -euo pipefail
+          cid="$(docker run -d -p 127.0.0.1:8080:8080 warbleoss-site:smoke)"
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/healthz | grep -qx "ok"; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          curl -fsS http://127.0.0.1:8080/healthz | grep -qx "ok"
+          curl -fsSI http://127.0.0.1:8080/ | grep -qi "strict-transport-security: max-age=31536000"
+          curl -fsS http://127.0.0.1:8080/ | grep -q "Used by Platform, SRE, and MLOps engineers"
+          curl -fsS http://127.0.0.1:8080/guidelines/ | grep -q "Contributor guidelines"
+          curl -fsS http://127.0.0.1:8080/blog/ | grep -q "Big-T Notation"
+          curl -fsS http://127.0.0.1:8080/sitemap.xml | grep -q "<loc>https://warbleoss.org/</loc>"
+          curl -fsS http://127.0.0.1:8080/robots.txt | grep -q "Sitemap: https://warbleoss.org/sitemap.xml"
+          curl -fsS http://127.0.0.1:8080/.well-known/security.txt | grep -q "Contact: mailto:security@warblecloud.com"
+          curl -fsS http://127.0.0.1:8080/revision.txt | grep -qx "${GITHUB_SHA}"
+
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist)"
+          test "$code" = "404"
+
+  deploy:
+    name: Deploy to Railway
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stamp revision
+        run: printf '%s\n' "${GITHUB_SHA}" > revision.txt
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Deploy to Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RAILWAY_TOKEN}" ]; then
+            echo "::error::RAILWAY_TOKEN repository secret is not set. Add a Railway project token for project 'warbleoss' in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          railway up --ci --service warbleoss --environment production
+
+      - name: Smoke test live site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://warbleoss.org' }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 24); do
+            rev="$(curl -fsS "${SITE_URL}/revision.txt" 2>/dev/null || true)"
+            if [ "$rev" = "${GITHUB_SHA}" ]; then
+              echo "Live revision matches ${GITHUB_SHA}"
+              break
+            fi
+            sleep 5
+          done
+          curl -fsS "${SITE_URL}/healthz" | grep -qx "ok"
+          curl -fsSI "${SITE_URL}/" | grep -qi "strict-transport-security:"
+          curl -fsS "${SITE_URL}/sitemap.xml" | grep -q "<loc>https://warbleoss.org/</loc>"
+          curl -fsS "${SITE_URL}/.well-known/security.txt" | grep -q "Contact:"

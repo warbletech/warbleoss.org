@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://warbleoss.org/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/guidelines/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/blog/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/blog/big-t-notation-for-agent-workloads.html</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/blog/jevons-paradox-and-agent-infrastructure.html</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/blog/seven-layer-tokenomics-on-a-cloud-native-agent-platform.html</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://warbleoss.org/blog/building-on-aaif-linux-foundation-and-cncf.html</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+</urlset>

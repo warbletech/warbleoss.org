@@ -4,7 +4,7 @@ Static site for **Warble OSS**, the open-source home of **warble-flock**
 (Thornward, Fenward, Starling-EX Community). The public umbrella repository
 is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 
-- **Live site:** <https://warbleoss.org> (GKE)
+- **Live site:** <https://warbleoss.org> (Railway)
 - **Try MCP:** <https://mcp.warbleoss.org> (MCP endpoint `POST /mcp`,
   health check `GET /health`). This is the community offering. It is deployed
   on Railway and stays there. It is not the enterprise IDP.
@@ -29,12 +29,16 @@ is still [warbletech/warble-army](https://github.com/warbletech/warble-army).
 ```text
 index.html        landing page
 404.html          not-found page
+sitemap.xml       XML sitemap for search engines
+robots.txt        crawler directives pointing to sitemap.xml
+.well-known/      RFC 9116 security.txt
 guidelines/       contributor guidelines (only index.html is copied into the image)
 blog/             HTML posts plus Markdown sources (only *.html is copied into the image)
 assets/           logos and blog.css
 Caddyfile         static server config (site image)
-Dockerfile        site image: Caddy + index.html, 404.html, assets/, blog/*.html, guidelines/index.html
-k8s/              GKE manifests (namespace, deployment, service, cert, ingress)
+Dockerfile        site image: Caddy + public static files
+railway.json      Railway Dockerfile build & /healthz healthcheck config
+k8s/              legacy GKE manifests (retired 2026-12-14)
 revision.txt      deployed commit (stamped by CD; "dev" in git)
 repos/            flock repositories as git submodules (not checked out in CI)
 ```
@@ -80,22 +84,16 @@ python3 -m http.server 8080
 
 ## Deploy
 
-The site runs on GKE as a small Caddy image ([`Dockerfile`](Dockerfile),
-[`Caddyfile`](Caddyfile), [`k8s/`](k8s/)). Only `index.html`,
-`404.html`, `assets/`, `blog/*.html`, `guidelines/index.html` and `revision.txt` are copied into the image.
+The site runs on **Railway** (project `warbleoss`, service `warbleoss`, environment `production`) as a small Caddy image ([`Dockerfile`](Dockerfile), [`Caddyfile`](Caddyfile), [`railway.json`](railway.json)). Only `index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `.well-known/security.txt`, `assets/`, `blog/*.html`, `guidelines/index.html`, and `revision.txt` are copied into the image.
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+[`.github/workflows/deploy-railway.yml`](.github/workflows/deploy-railway.yml):
 
-- **Pull requests:** link check, `docker build`, and a local container smoke test.
-- **Push to `main` / manual run:** the same checks, then build/push to Artifact Registry and roll out on GKE to the
-  `production` environment, then a smoke test that waits until
-  `https://warbleoss.org/revision.txt` shows the pushed commit, and checks for
-  a 200 status and the page title.
+- **Pull requests:** `docker build` and a local container smoke test (`/healthz`, HSTS header, tagline, `/guidelines/`, `/blog/`, `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/revision.txt`, and `404`).
+- **Push to `main` / manual run:** the same checks, then stamp `revision.txt` with the commit SHA, deploy via `railway up --ci`, and smoke test `https://warbleoss.org`.
 
-Setup (secrets, WIF, static IP, DNS) is in [DEPLOY.md](DEPLOY.md).
+Setup (Railway project, `RAILWAY_TOKEN` secret, Cloudflare DNS) is in [DEPLOY.md](DEPLOY.md).
 
-DNS: live `warbleoss.org` and `www` are `A 8.233.78.16` (`warble-demo-ip`, Ingress `warble-demo` on `warble-byok`).
-[`k8s/cloudflare-dns/`](k8s/cloudflare-dns/README.md) holds a manual, plan-by-default, create-only sync. It never overwrites existing records and does not run on push.
+DNS: live `warbleoss.org` and `www.warbleoss.org` are Cloudflare CNAME records pointing at Railway (`6n0gs72b.up.railway.app` and `82otcw72.up.railway.app`) with Full (strict) TLS and `_railway-verify` TXT records. The legacy GKE cluster was retired on 14 Dec 2026.
 
 Run the production image locally:
 
