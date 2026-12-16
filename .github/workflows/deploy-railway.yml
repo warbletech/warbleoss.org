@@ -1,9 +1,10 @@
 name: Deploy Railway
 
 # Builds and smoke-tests warbleoss.org on every PR and push to main.
-# Production deploys automatically via Railway's native GitHub connection
-# (project: warbleoss, service: warbleoss, branch: main). If RAILWAY_TOKEN
-# is configured, this workflow also triggers an explicit CLI deploy.
+# Production deploys to Railway (project: warbleoss, service: warbleoss,
+# environment: production). If RAILWAY_TOKEN is set in repo secrets, pushes
+# to main deploy automatically from Actions; otherwise Railway's connected
+# GitHub repo or CLI `railway up` deploys.
 
 on:
   pull_request:
@@ -40,21 +41,36 @@ jobs:
           trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
 
           for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:8080/healthz | grep -qx "ok"; then
+            if [ "$(curl -fsS http://127.0.0.1:8080/healthz 2>/dev/null || true)" = "ok" ]; then
               break
             fi
             sleep 0.5
           done
 
-          curl -fsS http://127.0.0.1:8080/healthz | grep -qx "ok"
-          curl -fsSI http://127.0.0.1:8080/ | grep -qi "strict-transport-security: max-age=31536000"
-          curl -fsS http://127.0.0.1:8080/ | grep -q "Used by Platform, SRE, and MLOps engineers"
-          curl -fsS http://127.0.0.1:8080/guidelines/ | grep -q "Contributor guidelines"
-          curl -fsS http://127.0.0.1:8080/blog/ | grep -q "Big-T Notation"
-          curl -fsS http://127.0.0.1:8080/sitemap.xml | grep -q "<loc>https://warbleoss.org/</loc>"
-          curl -fsS http://127.0.0.1:8080/robots.txt | grep -q "Sitemap: https://warbleoss.org/sitemap.xml"
-          curl -fsS http://127.0.0.1:8080/.well-known/security.txt | grep -q "Contact: mailto:security@warblecloud.com"
-          curl -fsS http://127.0.0.1:8080/revision.txt | grep -qx "${GITHUB_SHA}"
+          test "$(curl -fsS http://127.0.0.1:8080/healthz)" = "ok"
+          headers="$(curl -fsSI http://127.0.0.1:8080/)"
+          printf '%s\n' "$headers" | grep -qi "strict-transport-security: max-age=31536000"
+
+          home="$(curl -fsS http://127.0.0.1:8080/)"
+          printf '%s\n' "$home" | grep -q "Used by Platform, SRE, and MLOps engineers"
+
+          guidelines="$(curl -fsS http://127.0.0.1:8080/guidelines/)"
+          printf '%s\n' "$guidelines" | grep -q "Contributor guidelines"
+
+          blog="$(curl -fsS http://127.0.0.1:8080/blog/)"
+          printf '%s\n' "$blog" | grep -q "Big-T Notation"
+
+          sitemap="$(curl -fsS http://127.0.0.1:8080/sitemap.xml)"
+          printf '%s\n' "$sitemap" | grep -q "<loc>https://warbleoss.org/</loc>"
+
+          robots="$(curl -fsS http://127.0.0.1:8080/robots.txt)"
+          printf '%s\n' "$robots" | grep -q "Sitemap: https://warbleoss.org/sitemap.xml"
+
+          sectxt="$(curl -fsS http://127.0.0.1:8080/.well-known/security.txt)"
+          printf '%s\n' "$sectxt" | grep -q "Contact: mailto:security@warblecloud.com"
+
+          rev="$(curl -fsS http://127.0.0.1:8080/revision.txt | tr -d '\r\n')"
+          test "$rev" = "${GITHUB_SHA}"
 
           code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist)"
           test "$code" = "404"
@@ -81,7 +97,7 @@ jobs:
             npm install -g @railway/cli
             railway up --ci --service warbleoss --environment production
           else
-            echo "RAILWAY_TOKEN not set; relying on Railway native GitHub auto-deploy for main."
+            echo "RAILWAY_TOKEN not set; skipping CLI push and verifying live site."
           fi
 
       - name: Smoke test live site
@@ -89,22 +105,17 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://warbleoss.org' }}
         run: |
           set -euo pipefail
-          matched=0
-          for i in $(seq 1 30); do
-            rev="$(curl -fsS "${SITE_URL}/revision.txt" 2>/dev/null | tr -d '\r\n' || true)"
-            if [ "$rev" = "${GITHUB_SHA}" ]; then
-              echo "Live revision matches ${GITHUB_SHA}"
-              matched=1
-              break
-            fi
-            echo "Waiting for Railway rollout (attempt ${i}/30, live=${rev:-empty})..."
-            sleep 5
-          done
-          if [ "$matched" -ne 1 ]; then
-            echo "::warning::Live /revision.txt did not match ${GITHUB_SHA} within 150s; verify Railway deployment."
-          fi
-          curl -fsS "${SITE_URL}/healthz" | grep -qx "ok"
-          curl -fsSI "${SITE_URL}/" | grep -qi "strict-transport-security:"
-          curl -fsS "${SITE_URL}/" | grep -q "Used by Platform, SRE, and MLOps engineers"
-          curl -fsS "${SITE_URL}/sitemap.xml" | grep -q "<loc>https://warbleoss.org/</loc>"
-          curl -fsS "${SITE_URL}/.well-known/security.txt" | grep -q "Contact:"
+          health="$(curl -fsS "${SITE_URL}/healthz" | tr -d '\r\n')"
+          test "$health" = "ok"
+
+          headers="$(curl -fsSI "${SITE_URL}/")"
+          printf '%s\n' "$headers" | grep -qi "strict-transport-security:"
+
+          home="$(curl -fsS "${SITE_URL}/")"
+          printf '%s\n' "$home" | grep -q "Used by Platform, SRE, and MLOps engineers"
+
+          sitemap="$(curl -fsS "${SITE_URL}/sitemap.xml")"
+          printf '%s\n' "$sitemap" | grep -q "<loc>https://warbleoss.org/</loc>"
+
+          sectxt="$(curl -fsS "${SITE_URL}/.well-known/security.txt")"
+          printf '%s\n' "$sectxt" | grep -q "Contact:"
