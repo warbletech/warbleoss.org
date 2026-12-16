@@ -16,14 +16,18 @@ The legacy GKE deployment (`warble-green-device` / `k8s/`) was retired on 14 Dec
 
 ## Continuous deployment
 
-[`.github/workflows/deploy-railway.yml`](.github/workflows/deploy-railway.yml) handles CI/CD:
+Railway service `warbleoss` is connected directly to `warbletech/warbleoss.org` (`main`)
+for automatic GitHub deploys, and `Dockerfile` automatically stamps `/srv/revision.txt`
+from Railway's `RAILWAY_GIT_COMMIT_SHA` build arg.
+
+[`.github/workflows/deploy-railway.yml`](.github/workflows/deploy-railway.yml) handles CI verification:
 
 - **Pull requests:** builds the Docker image and runs a local container smoke test verifying
   `/healthz`, `Strict-Transport-Security`, hero content, `/guidelines/`, `/blog/`,
   `/sitemap.xml`, `/robots.txt`, `/.well-known/security.txt`, `/revision.txt`, and `404`.
-- **Push to `main` / manual `workflow_dispatch`:** runs the same container checks, stamps
-  `revision.txt` with `GITHUB_SHA`, deploys via `railway up --ci --service warbleoss --environment production`,
-  and verifies the live site.
+- **Push to `main` / manual `workflow_dispatch`:** runs the container checks, optionally runs
+  `railway up --ci` if `RAILWAY_TOKEN` is set, waits for Railway's live rollout to serve the
+  pushed commit in `/revision.txt`, and verifies the live site.
 
 Caddy listens on `$PORT` (default `8080`), serves `/healthz` for Railway health checks, sends
 `Strict-Transport-Security: max-age=31536000`, and runs as `nobody`.

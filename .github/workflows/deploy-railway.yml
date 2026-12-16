@@ -1,8 +1,9 @@
 name: Deploy Railway
 
-# Builds, smoke-tests, and deploys warbleoss.org to Railway (project: warbleoss).
-# Requires repo secret:
-#   RAILWAY_TOKEN (Project token for Railway project "warbleoss")
+# Builds and smoke-tests warbleoss.org on every PR and push to main.
+# Production deploys automatically via Railway's native GitHub connection
+# (project: warbleoss, service: warbleoss, branch: main). If RAILWAY_TOKEN
+# is configured, this workflow also triggers an explicit CLI deploy.
 
 on:
   pull_request:
@@ -29,11 +30,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Stamp revision for smoke test
-        run: printf '%s\n' "${GITHUB_SHA}" > revision.txt
-
       - name: Build container image
-        run: docker build -t warbleoss-site:smoke .
+        run: docker build --build-arg "RAILWAY_GIT_COMMIT_SHA=${GITHUB_SHA}" -t warbleoss-site:smoke .
 
       - name: Smoke test container
         run: |
@@ -61,8 +59,8 @@ jobs:
           code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist)"
           test "$code" = "404"
 
-  deploy:
-    name: Deploy to Railway
+  verify-live:
+    name: Deploy & verify live site
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -73,37 +71,40 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Stamp revision
-        run: printf '%s\n' "${GITHUB_SHA}" > revision.txt
-
-      - name: Install Railway CLI
-        run: npm install -g @railway/cli
-
-      - name: Deploy to Railway
+      - name: Optional CLI deploy (when RAILWAY_TOKEN is configured)
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "${RAILWAY_TOKEN}" ]; then
-            echo "::error::RAILWAY_TOKEN repository secret is not set. Add a Railway project token for project 'warbleoss' in Settings -> Secrets and variables -> Actions."
-            exit 1
+          if [ -n "${RAILWAY_TOKEN}" ]; then
+            printf '%s\n' "${GITHUB_SHA}" > revision.txt
+            npm install -g @railway/cli
+            railway up --ci --service warbleoss --environment production
+          else
+            echo "RAILWAY_TOKEN not set; relying on Railway native GitHub auto-deploy for main."
           fi
-          railway up --ci --service warbleoss --environment production
 
       - name: Smoke test live site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://warbleoss.org' }}
         run: |
           set -euo pipefail
-          for i in $(seq 1 24); do
-            rev="$(curl -fsS "${SITE_URL}/revision.txt" 2>/dev/null || true)"
+          matched=0
+          for i in $(seq 1 30); do
+            rev="$(curl -fsS "${SITE_URL}/revision.txt" 2>/dev/null | tr -d '\r\n' || true)"
             if [ "$rev" = "${GITHUB_SHA}" ]; then
               echo "Live revision matches ${GITHUB_SHA}"
+              matched=1
               break
             fi
+            echo "Waiting for Railway rollout (attempt ${i}/30, live=${rev:-empty})..."
             sleep 5
           done
+          if [ "$matched" -ne 1 ]; then
+            echo "::warning::Live /revision.txt did not match ${GITHUB_SHA} within 150s; verify Railway deployment."
+          fi
           curl -fsS "${SITE_URL}/healthz" | grep -qx "ok"
           curl -fsSI "${SITE_URL}/" | grep -qi "strict-transport-security:"
+          curl -fsS "${SITE_URL}/" | grep -q "Used by Platform, SRE, and MLOps engineers"
           curl -fsS "${SITE_URL}/sitemap.xml" | grep -q "<loc>https://warbleoss.org/</loc>"
           curl -fsS "${SITE_URL}/.well-known/security.txt" | grep -q "Contact:"
