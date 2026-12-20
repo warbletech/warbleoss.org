@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Warble OSS — Kubernetes agent ops, open source</title>
-  <meta name="description" content="Warble OSS: warble-flock (Thornward, Fenward, Starling-EX Community). Scan, observe, remediate Kubernetes with MCP agents. CNCF Sandbox applications submitted 4 Dec 2026; not CNCF projects. Frakma-X is our Linux Foundation wing." />
+  <meta name="description" content="Warble OSS: warble-flock (Thornward, Fenward, Starling-EX Community). Used by Platform, SRE, and MLOps engineers to scan, observe, and remediate Kubernetes with MCP agents. CNCF Sandbox applications submitted 4 Dec 2026; not CNCF projects. Frakma-X is our Linux Foundation wing." />
   <link rel="canonical" href="https://warbleoss.org/" />
   <meta property="og:title" content="Warble OSS" />
-  <meta property="og:description" content="Open flock of Kubernetes agent ops — warble-flock (Thornward, Fenward, Starling-EX Community). Planned CNCF path · Frakma-X LF wing." />
+  <meta property="og:description" content="Open flock of Kubernetes agent ops — used by Platform, SRE, and MLOps engineers. warble-flock (Thornward, Fenward, Starling-EX Community). Planned CNCF path · Frakma-X LF wing." />
   <meta property="og:url" content="https://warbleoss.org/" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/fenward-icon.png" />
@@ -92,7 +92,19 @@
       font-size: clamp(2rem, 4vw, 2.75rem);
       letter-spacing: -0.03em;
       line-height: 1.15;
-      margin: 0 0 1rem;
+      margin: 0 0 0.75rem;
+    }
+    .hero p.tagline {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--heron);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 0.32rem 0.9rem;
+      margin: 0 0 1.15rem;
+      letter-spacing: -0.01em;
     }
     .hero p.lead {
       font-size: 1.2rem;
@@ -294,6 +306,7 @@
     <nav>
       <a href="#flock">Flock</a>
       <a href="#start">Easy start</a>
+      <a href="/guidelines/">Guidelines</a>
       <a href="#install">Install</a>
       <a href="#try">Try MCP</a>
       <a href="#foundations">Foundations</a>
@@ -307,6 +320,7 @@
 
   <section class="hero">
     <h1>Open-source Kubernetes agent ops</h1>
+    <p class="tagline">Used by Platform, SRE, and MLOps engineers</p>
     <p class="lead">
       Scan with <strong>Thornward</strong>. Observe with <strong>Fenward</strong>.
       The open flock is <strong>warble-flock</strong> (formerly Warble Army): Thornward, Fenward, and Starling-EX Community.
@@ -367,7 +381,7 @@
       <article class="card">
         <span class="tag tag-easy">Good first</span>
         <h3>Thornward · Fenward</h3>
-        <p>Small Go CLIs/MCP servers. Docs, flags, readonly tests, and scan rules land quickly. Label: <code>good-first-issue</code> on each repo.</p>
+        <p>Small Go CLIs/MCP servers. Docs, flags, readonly tests, and scan rules land quickly. Label: <code>good first issue</code> on each repo. See the <a href="/guidelines/">contributor guidelines</a>.</p>
         <p class="link-row">
           <a href="https://github.com/warbletech/thornward">thornward</a>
           ·
@@ -390,15 +404,6 @@
         <p>Office Hours notes, working groups, and RFCs. No cluster required.</p>
         <p class="link-row">
           <a href="https://github.com/warbletech/community">github.com/warbletech/community</a>
-        </p>
-      </article>
-      <article class="card">
-        <span class="tag tag-platform">Local stack</span>
-        <img src="assets/warble-icon.png" alt="warble-bootstrap" width="72" height="72" />
-        <h3>warble-bootstrap</h3>
-        <p>Clones the warbletech org and keeps the list of where each platform runs. It does not install a cluster. No unique official mark yet, so the Warble icon stands in.</p>
-        <p class="link-row">
-          <a href="https://github.com/warbletech/warble-bootstrap">github.com/warbletech/warble-bootstrap</a>
         </p>
       </article>
       <article class="card">
@@ -613,8 +618,8 @@ curl -sS http://127.0.0.1:8822/health</pre>
       <article class="card">
         <h3>Next — LFX Crowdfunding</h3>
         <p>
-          Repos are public now. After multi-contributor history and community traction, we plan to list
-          <strong>Starling EX Community</strong> on
+          After multi-contributor history and community traction, we plan to list
+          the flock on
           <a href="https://crowdfunding.linuxfoundation.org/">LFX Crowdfunding</a>
           (Linux Foundation). Projects must be 100% open source; LF reviews applications before listing.
         </p>

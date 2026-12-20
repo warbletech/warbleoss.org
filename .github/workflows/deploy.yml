@@ -1,4 +1,4 @@
-name: deploy
+name: RETIRED — deploy.yml (GKE)
 
 # CD for warbleoss.org -> GKE warble-byok (project green-device-505513-k4), behind Ingress
 # warble-demo / global IP warble-demo-ip, with the Artifact Registry shared with warble-core.
@@ -12,11 +12,11 @@ name: deploy
 #   secret   GCP_WORKLOAD_IDENTITY_PROVIDER  same value as warble-core
 #   secret   GCP_SERVICE_ACCOUNT             same value as warble-core
 #   variable SITE_URL                        optional, default https://warbleoss.org
+# warble-green-device GKE was deleted 2026-12-14.
+# This workflow no longer deploys. Use Cloudflare Pages or Railway workflows instead.
+# Kept as workflow_dispatch-only so accidental push deploys cannot run.
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -31,10 +31,14 @@ env:
   IMAGE_NAME: warbleoss-site
   NAMESPACE: warbleoss
   EXPECTED_TITLE: "Warble OSS"
+    inputs:
+      acknowledge:
+        description: "Type RETIRED to confirm you know this does nothing"
+        required: true
+        type: string
 
 jobs:
-  check:
-    name: Lint, link check & container smoke
+  retired:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -178,10 +182,11 @@ jobs:
             # A stale cache or a slow load balancer should warn, not fail a finished rollout.
             echo "::warning::$url is not serving ${GITHUB_SHA::7} yet (got '${rev:-none}'). Check Cloudflare cache and 'kubectl -n warbleoss describe ingress warble-demo'."
             exit 0
+      - name: GKE deploy retired
+        run: |
+          echo "::error::GKE deploy is retired (cluster warble-green-device deleted)."
+          echo "Use the Cloudflare Pages or Railway deploy workflow, or cut a Release."
+          if [ "${{ inputs.acknowledge }}" != "RETIRED" ]; then
+            exit 1
           fi
-          code=$(curl -s -o /tmp/index.html -w '%{http_code}' --max-time 15 "$url/")
-          [ "$code" = 200 ] || { echo "::error::$url/ returned $code"; exit 1; }
-          grep -q "<title>${EXPECTED_TITLE}" /tmp/index.html || { echo "::error::$url/ title does not contain '${EXPECTED_TITLE}'"; exit 1; }
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$url/no-such-page")
-          [ "$code" = 404 ] || { echo "::error::$url/no-such-page returned $code, expected 404"; exit 1; }
-          echo "production smoke OK: $url serves ${GITHUB_SHA::7}"
+          exit 1

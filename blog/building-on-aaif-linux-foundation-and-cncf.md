@@ -13,7 +13,7 @@ This is not a membership brochure. It is an account of which standards we are bu
 
 The Linux Foundation [announced AAIF on 9 December 2025](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), with three founding project contributions: Anthropic's Model Context Protocol (MCP), Block's goose, and OpenAI's AGENTS.md. The point of the foundation, as that announcement put it, is to give agentic AI a vendor-neutral place to evolve.
 
-Those first projects cover different layers of the same problem. MCP is the protocol for connecting model applications to tools and data. goose is an open, local-first agent that uses those tools. AGENTS.md is a simple, repository-level convention so coding agents can find the guidance they need to work in a given codebase. We use MCP in our open work today: Heron Ops is a Kubernetes MCP server, and the community endpoint at [mcp.warbleoss.org](https://mcp.warbleoss.org) is there so people can try the protocol against a live service, not only a specification.
+Those first projects cover different layers of the same problem. MCP is the protocol for connecting model applications to tools and data. goose is an open, local-first agent that uses those tools. AGENTS.md is a simple, repository-level convention so coding agents can find the guidance they need to work in a given codebase. We use MCP in our open work today: Fenward (formerly Heron Ops) is a Kubernetes MCP server, and the community endpoint at [mcp.warbleoss.org](https://mcp.warbleoss.org) is there so people can try the protocol against a live service, not only a specification.
 
 AAIF's project list has grown since launch. On 22 October 2026 the foundation [announced four new projects](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox) — Agent Skills, Open Responses, OpenEnv and OpenSandbox — and noted that it now hosts ten projects, with 305 member organisations. The earlier arrivals in that set include the Agent2Agent (A2A) protocol, Agent Router, and [agentgateway](https://aaif.io/projects). We care about those three in particular. A2A is how we want agents to collaborate across products without a private handshake. agentgateway is the open gateway we are using as the control point for model, MCP and A2A traffic, including the token metering that should feed usage-based billing.
 
@@ -29,7 +29,7 @@ The Linux Foundation is also the host of the [Tokenomics Foundation](https://www
 
 ## CNCF: the runtime, and conformance as a discipline
 
-If AAIF is where agent protocols should live, CNCF is where the runtime already lives. Our open flock — ShrikeOps, Heron Ops, and Starling EX Community, grouped under [warble-army](https://github.com/warbletech/warble-army) — is built for Kubernetes. We plan to propose that flock to CNCF as a Sandbox project. That is a plan, not a status. We do not call these CNCF projects, and we will not until the Technical Oversight Committee accepts a donation. The readiness work is public on warbleoss.org.
+If AAIF is where agent protocols should live, CNCF is where the runtime already lives. Our open flock — Thornward (formerly ShrikeOps) and Fenward (formerly Heron Ops), grouped under [warble-army](https://github.com/warbletech/warble-army) — is built for Kubernetes. CNCF Sandbox applications have been submitted. That is not acceptance, and nothing has been donated. We do not call these CNCF projects, and we will not until the Technical Oversight Committee accepts them. The readiness work is public on warbleoss.org.
 
 CNCF is also running a programme that sits closer to the tokenomics and inference questions in this series. The [Kubernetes AI Conformance](https://github.com/cncf/k8s-ai-conformance) programme defines a baseline of capabilities a Kubernetes platform should offer to run training, inference and agentic workloads portably. A platform has to be Kubernetes-conformant first. Submissions are pull requests against that repository, with a versioned checklist and evidence.
 
@@ -43,7 +43,7 @@ A few lines we will keep repeating, including to ourselves:
 
 - We are an LF member and an AAIF Silver member (listed on [aaif.io/members](https://aaif.io/members)). That is membership, not governance power.
 - MCP, A2A, AGENTS.md, agentgateway and the other AAIF projects are not "Warble standards." We implement and, where we can, contribute.
-- The warble-army flock is on a planned CNCF Sandbox path. It is not a CNCF project today.
+- CNCF Sandbox applications for the warble-army flock have been submitted. It is not a CNCF project today, and nothing has been donated.
 - PR #131 is a validator fix, not a Warble AI conformance badge.
 
 Open governance is slower than a private repo, and that is the point. Protocols that agents, gateways and clusters share will outlast any one vendor's roadmap, including ours. The job for a company like Warble is to be a serious user of those protocols, a careful contributor, and a platform that makes the resulting systems operable — including the unfashionable part, which is measuring and capping what they cost.

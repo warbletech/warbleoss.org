@@ -1,0 +1,49 @@
+name: Deploy Cloudflare Pages
+
+# Optional manual fallback. Production deploys to Railway via deploy-railway.yml.
+# Requires repo secrets:
+#   CLOUDFLARE_API_TOKEN (Pages write)
+#   CLOUDFLARE_ACCOUNT_ID
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build
+        working-directory: .
+        run: |
+          mkdir -p _site/blog _site/guidelines _site/.well-known
+          cp index.html 404.html revision.txt sitemap.xml robots.txt _site/
+          cp .well-known/security.txt _site/.well-known/
+          cp -r assets _site/
+          cp blog/*.html _site/blog/
+          cp guidelines/index.html _site/guidelines/
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy "_site" --project-name="warbleoss-org"

@@ -12,8 +12,8 @@ permissions:
 jobs:
   signoff:
     name: DCO sign-off
-    # Fork PRs never touch the org's self-hosted runner.
-    runs-on: ${{ (github.repository_owner == 'warbletech' && github.event.pull_request.head.repo.full_name == github.repository) && 'warble-ci' || 'ubuntu-latest' }}
+    # Runs on GitHub-hosted runners (warble-ci GKE runner was retired 2026-12-14).
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

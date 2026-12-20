@@ -4,7 +4,13 @@
 !index.html
 !404.html
 !revision.txt
+!sitemap.xml
+!robots.txt
+!.well-known/
+!.well-known/security.txt
 !assets/
 !blog/
 !blog/*.html
+!guidelines/
+!guidelines/index.html
 blog/*.md
